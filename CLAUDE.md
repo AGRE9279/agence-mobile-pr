@@ -58,5 +58,7 @@ File d'attente `am-outbox` dans localStorage (UUID générés côté client), en
 
 ## Autres fichiers
 - `logo.png` (logo complet avec slogan, pour les documents) ; `icon-192.png` et `icon-512.png` : symbole seul, icône de l'appli et en-tête des écrans de connexion.
+- `Guide-fournisseur.pdf` : manuel interne de l'administrateur (espace fournisseur). Source : `docs/guide-fournisseur.html`, à imprimer avec Edge : `msedge --headless=new --no-pdf-header-footer --print-to-pdf=Guide-fournisseur.pdf docs/guide-fournisseur.html`. Le mettre à jour quand l'espace fournisseur change.
+- Documents téléchargeables : page « Documents à télécharger » de l'espace fournisseur (`admin:docs`, section `.a-docs`, liens à copier dans `#dLiens`) ; le guide des clients aussi depuis l'écran de connexion et le menu ☰ des clients (`#mGuide`).
 - `Guide-utilisateurs.pdf` (mode d'emploi pour les clients : propriétaires et agents), `Fiche-presentation.pdf` (fiche commerciale), `LISEZ-MOI.txt`.
 - Offre gratuite Supabase : 2 projets actifs max, pause après 7 jours d'inactivité.

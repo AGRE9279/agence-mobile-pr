@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Agence mobile Pro : guide du fournisseur</title>
+<style>
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;color:#1a1a1a;font-size:11.5pt;line-height:1.45;margin:0}
+.cover{height:255mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-top:10px solid #ffc400;page-break-after:always}
+.cover img{width:80mm}
+.cover h1{font-size:30pt;color:#1739b8;margin:12mm 0 2mm}
+.cover .app{font-size:16pt;font-weight:700;color:#1739b8;margin:0 0 6mm}
+.cover p{font-size:14pt;color:#444;max-width:140mm;margin:0 auto}
+.cover .who{margin-top:14mm;font-size:12pt;background:#e8edff;border-radius:8px;padding:5mm 8mm}
+h2{color:#fff;background:#1739b8;font-size:16pt;padding:3mm 5mm;border-left:8px solid #ffc400;margin:0 0 4mm;page-break-after:avoid}
+h3{color:#1739b8;font-size:13pt;margin:6mm 0 2mm;page-break-after:avoid}
+section{page-break-before:always}
+ol,ul{padding-left:6mm;margin:1mm 0 3mm}li{margin:1mm 0}
+.btn{display:inline-block;background:#1739b8;color:#fff;border-radius:4px;padding:0 2mm;font-weight:600;font-size:10.5pt;white-space:nowrap}
+.tab{display:inline-block;border:1.5px solid #1739b8;color:#1739b8;border-radius:4px;padding:0 2mm;font-weight:600;font-size:10.5pt;white-space:nowrap}
+.box{border-radius:6px;padding:3mm 4mm;margin:3mm 0;page-break-inside:avoid}
+.astuce{background:#e8edff;border-left:5px solid #1739b8}
+.attention{background:#fff6d6;border-left:5px solid #ffc400}
+table{border-collapse:collapse;width:100%;margin:2mm 0 4mm;font-size:10.5pt;page-break-inside:avoid}
+th,td{border:1px solid #cfd6ee;padding:2mm 3mm;text-align:left;vertical-align:top}
+th{background:#e8edff;color:#1739b8}
+.toc{columns:2;font-size:12pt}.toc li{margin:2mm 0}
+.pied{text-align:center;color:#666;font-size:10pt;margin-top:10mm}
+</style></head><body>
+
+<div class="cover">
+  <img src="../logo.png" alt="Agence mobile Pro">
+  <h1>Guide du fournisseur</h1>
+  <p class="app">Agence mobile Pro</p>
+  <p>Gérer vos clients, leurs abonnements, vos encaissements et vos relances.</p>
+  <p class="who">Document <b>interne</b>, pour l'administrateur de l'appli.<br>Ne pas envoyer aux clients : pour eux, c'est le « Guide des utilisateurs ».</p>
+</div>
+
+<section style="page-break-before:auto">
+<h2>Sommaire</h2>
+<ol class="toc">
+<li>Votre compte et votre espace</li>
+<li>Le tableau de bord</li>
+<li>La liste des clients</li>
+<li>Créer le compte d'un client</li>
+<li>La fiche d'un client</li>
+<li>Encaisser un paiement</li>
+<li>Suspendre ou réactiver</li>
+<li>Les paiements</li>
+<li>Les relances</li>
+<li>Réglages de l'appli (tarifs)</li>
+<li>Le mode démo</li>
+<li>Le rapport WhatsApp du matin</li>
+<li>Fin d'abonnement : ce qui se passe</li>
+<li>Aider un client</li>
+<li>Vos documents</li>
+<li>Votre routine conseillée</li>
+</ol>
+
+<h2 style="margin-top:8mm">1. Votre compte et votre espace</h2>
+<ul>
+<li>Adresse de l'appli : <b>agre9279.github.io/agence-mobile-pr</b></li>
+<li>Connectez-vous avec votre <b>e-mail</b> et votre <b>mot de passe</b> d'administrateur (le même compte sert aussi pour Commerce Pro).</li>
+<li>Vous arrivez toujours sur votre <b>espace fournisseur</b>. Le bouton <b>☰</b> en haut à gauche ouvre le menu :</li>
+</ul>
+<table>
+<tr><th>Menu</th><th>À quoi ça sert</th></tr>
+<tr><td>📈 Tableau de bord</td><td>Vos chiffres et ce qu'il faut faire aujourd'hui.</td></tr>
+<tr><td>👥 Clients</td><td>La liste de vos clients, leurs fiches, la création de comptes.</td></tr>
+<tr><td>💳 Paiements</td><td>Tous les paiements reçus, avec export Excel.</td></tr>
+<tr><td>📣 Relances</td><td>Qui contacter aujourd'hui, avec le message déjà écrit.</td></tr>
+<tr><td>⚙️ Réglages de l'appli</td><td>Tarifs, durée de l'essai, numéro de paiement.</td></tr>
+<tr><td>📚 Documents à télécharger</td><td>Les guides, la fiche de présentation et le logo.</td></tr>
+<tr><td>🧪 Mode démo</td><td>Voir l'appli comme vos clients la voient.</td></tr>
+</table>
+<div class="box attention">Ne donnez jamais votre mot de passe administrateur : avec lui, on peut créer des comptes, offrir des mois gratuits et suspendre vos clients.</div>
+<div class="box astuce"><b>Confidentialité :</b> votre espace ne montre <b>jamais</b> les opérations ni l'argent des caisses de vos clients, seulement leur abonnement et la date de leur dernière activité. Dites-le à vos clients : c'est un argument de confiance.</div>
+</section>
+
+<section>
+<h2>2. Le tableau de bord</h2>
+<p>Huit cases en haut :</p>
+<table>
+<tr><th>Case</th><th>Ce qu'elle compte</th></tr>
+<tr><td>Clients</td><td>Tous vos comptes propriétaires.</td></tr>
+<tr><td>Payants actifs</td><td>Ceux qui ont payé et dont l'abonnement court encore.</td></tr>
+<tr><td>En essai</td><td>Ceux qui sont dans leur essai gratuit.</td></tr>
+<tr><td>Expirés</td><td>Ceux dont la date de fin est passée.</td></tr>
+<tr><td>Revenu mensuel estimé</td><td>Ce que rapportent chaque mois vos payants actifs, s'ils renouvellent.</td></tr>
+<tr><td>Encaissé ce mois / le mois dernier</td><td>L'argent réellement reçu (paiements enregistrés).</td></tr>
+<tr><td>Nouveaux (7 jours)</td><td>Les comptes créés cette semaine.</td></tr>
+</table>
+<p>En dessous :</p>
+<ul>
+<li><b>À faire aujourd'hui</b> : les 6 relances les plus urgentes, avec les boutons WhatsApp, E-mail et Fiche. S'il n'y a rien, l'appli vous propose de prospecter.</li>
+<li><b>Encaissements des 6 derniers mois</b> : une barre par mois, pour voir si votre activité grandit.</li>
+</ul>
+
+<h2 style="margin-top:8mm">3. La liste des clients</h2>
+<p>Menu <span class="tab">👥 Clients</span>. Des boutons filtrent la liste (le chiffre entre parenthèses donne le nombre) :</p>
+<table>
+<tr><th>Filtre</th><th>Qui ?</th></tr>
+<tr><td>Tous</td><td>Tout le monde.</td></tr>
+<tr><td>En essai</td><td>Essai gratuit en cours.</td></tr>
+<tr><td>Payants</td><td>Abonnement payé en cours.</td></tr>
+<tr><td>Fin dans 5 jours</td><td>À relancer pour le renouvellement.</td></tr>
+<tr><td>Expirés</td><td>Date de fin passée : leur saisie est bloquée.</td></tr>
+<tr><td>Inactifs</td><td>Inscrits depuis plus de 3 jours, mais sans opération depuis 3 jours. Ils ont peut-être besoin d'aide.</td></tr>
+<tr><td>Suspendus</td><td>Ceux que vous avez suspendus.</td></tr>
+</table>
+<p>La case <b>Rechercher</b> trouve un client par son nom, son e-mail ou son téléphone. Pour chaque client, vous voyez : son statut et sa date de fin (jours restants), ses points et agents, sa dernière activité et le total qu'il vous a payé. Le bouton <span class="btn">Ouvrir la fiche</span> donne le détail.</p>
+</section>
+
+<section>
+<h2>4. Créer le compte d'un client</h2>
+<ol>
+<li>Menu <span class="tab">👥 Clients</span>, bouton <span class="btn">➕ Créer un client</span>.</li>
+<li>Remplissez : <b>Nom du client</b>, <b>Nom de son point</b>, <b>Son adresse e-mail</b>, <b>Son WhatsApp</b> (facultatif mais conseillé).</li>
+<li>Touchez <span class="btn">Créer le compte</span>.</li>
+<li>L'appli affiche l'e-mail et un <b>mot de passe provisoire</b>. Envoyez-les <b>tout de suite</b> :
+<ul>
+<li><span class="btn">Envoyer par WhatsApp</span> (si vous avez donné son numéro) : message déjà rédigé ;</li>
+<li><span class="btn">Copier le message</span> : pour le coller dans un SMS ou ailleurs ;</li>
+<li><span class="btn">E-mail</span> : ouvre votre messagerie avec le message prêt.</li>
+</ul></li>
+</ol>
+<div class="box attention">Le mot de passe provisoire <b>ne sera plus jamais affiché</b>. S'il est perdu, voir la partie 14 « Aider un client ».</div>
+<p>À sa première connexion, le client doit choisir son propre mot de passe. Son <b>essai gratuit</b> (7 jours aujourd'hui) commence dès la création.</p>
+<p>Le client peut aussi s'inscrire seul avec « Créer un compte propriétaire » sur l'écran de connexion : il apparaît alors automatiquement dans votre liste, en essai.</p>
+
+<h2 style="margin-top:8mm">5. La fiche d'un client</h2>
+<p>Touchez <span class="btn">Ouvrir la fiche</span>. Vous voyez :</p>
+<ul>
+<li>son <b>statut</b>, la date <b>« valable jusqu'au »</b>, les jours restants (ou depuis quand il est expiré) ;</li>
+<li>sa date d'inscription, ses <b>points de vente</b> et <b>agents actifs</b> ;</li>
+<li>son <b>tarif mensuel</b> (calculé selon son nombre de points), le <b>total payé</b> et sa <b>dernière activité</b> ;</li>
+<li>les boutons <span class="btn">WhatsApp</span> (s'il a un numéro), son e-mail, et <span class="btn">Suspendre le compte</span> ;</li>
+<li>le formulaire <b>Enregistrer un paiement</b> et l'<b>historique de ses paiements</b>.</li>
+</ul>
+</section>
+
+<section>
+<h2>6. Encaisser un paiement</h2>
+<p>Le client paie par <b>Wave au 07 77 35 15 17</b> et vous envoie la référence par <b>WhatsApp</b> (c'est ce qui est écrit dans son appli). Ensuite :</p>
+<ol>
+<li>Vérifiez que l'argent est bien arrivé.</li>
+<li>Ouvrez la <b>fiche</b> du client.</li>
+<li>Choisissez la <b>Durée</b> : 1 mois, 3 mois, 6 mois ou <b>1 an (2 mois offerts</b> : il paie 10 mois).</li>
+<li>Choisissez le <b>Moyen de paiement</b> : Wave, Orange Money, MTN MoMo, Moov Money, Espèces, ou <b>Offert</b> (geste commercial : le montant passe à 0).</li>
+<li>Le <b>Montant reçu</b> se calcule tout seul selon son tarif. Corrigez-le si le client a payé autre chose.</li>
+<li>Entrez la <b>Référence du paiement</b> (la référence Wave par exemple). C'est très utile en cas de litige.</li>
+<li>Touchez <span class="btn">Prolonger l'abonnement</span>.</li>
+</ol>
+<div class="box astuce"><b>Calcul de la nouvelle date :</b> les mois s'ajoutent à la <b>date de fin actuelle</b>, donc un client qui paie en avance ne perd aucun jour. Si l'abonnement était déjà expiré, les mois partent d'<b>aujourd'hui</b>.</div>
+<p>Le client voit sa nouvelle date dès qu'il rouvre l'appli, et sa saisie est débloquée.</p>
+
+<h2 style="margin-top:8mm">7. Suspendre ou réactiver</h2>
+<p>Dans la fiche, <span class="btn">Suspendre le compte</span> bloque tout de suite la saisie du client et de ses agents, même si l'abonnement court encore. Ils gardent la lecture et l'export de leurs données, et voient un message qui leur dit de vous contacter. À utiliser pour un paiement contesté ou un abus.</p>
+<p><span class="btn">Réactiver le compte</span> rétablit tout, sans changer la date de fin.</p>
+
+<h2 style="margin-top:8mm">8. Les paiements</h2>
+<p>Menu <span class="tab">💳 Paiements</span> : encaissé <b>ce mois</b>, <b>cette année</b>, <b>depuis le début</b>, et le nombre de paiements. En dessous, la liste complète : date, client, montant, durée, moyen, référence, nouvelle date de fin.</p>
+<p><span class="btn">Exporter les paiements en Excel</span> : pour votre comptabilité.</p>
+</section>
+
+<section>
+<h2>9. Les relances</h2>
+<p>Menu <span class="tab">📣 Relances</span> (le chiffre à côté dans le menu indique combien). L'appli liste qui contacter aujourd'hui, par groupe, avec <b>le message déjà écrit</b> :</p>
+<table>
+<tr><th>Groupe</th><th>Qui</th><th>Le message dit…</th></tr>
+<tr><td>Fin proche</td><td>Essai ou abonnement qui finit dans 5 jours ou moins</td><td>La date de fin, le prix, comment payer.</td></tr>
+<tr><td>Expiré</td><td>Expiré depuis 30 jours au plus</td><td>Saisie bloquée mais données gardées ; comment réactiver.</td></tr>
+<tr><td>Nouveau client</td><td>Inscrit depuis 2 jours au plus</td><td>Bienvenue, et vous proposez votre aide pour démarrer.</td></tr>
+<tr><td>Inactif</td><td>N'utilise plus l'appli depuis 3 jours</td><td>Vous demandez s'il a une difficulté et proposez une formation.</td></tr>
+</table>
+<p>Touchez <span class="btn">WhatsApp</span> : WhatsApp s'ouvre avec le message prêt, il ne reste qu'à l'envoyer. Sans numéro, utilisez <span class="btn">E-mail</span>. <span class="btn">Fiche</span> ouvre la fiche du client.</p>
+
+<h2 style="margin-top:8mm">10. Réglages de l'appli (tarifs)</h2>
+<p>Menu <span class="tab">⚙️ Réglages de l'appli</span>. Valeurs actuelles :</p>
+<table>
+<tr><th>Réglage</th><th>Valeur actuelle</th></tr>
+<tr><td>Prix par point et par mois</td><td>5 000 F</td></tr>
+<tr><td>Prix réduit par point</td><td>4 000 F</td></tr>
+<tr><td>Prix réduit à partir de</td><td>3 points</td></tr>
+<tr><td>Durée de l'essai gratuit</td><td>7 jours</td></tr>
+<tr><td>Comment payer (texte affiché aux clients)</td><td>Wave au 07 77 35 15 17</td></tr>
+<tr><td>Votre numéro WhatsApp</td><td>225 05 95 95 58 03</td></tr>
+</table>
+<p>Modifiez, puis touchez <span class="btn">Enregistrer les réglages</span>. Les nouveaux tarifs s'affichent <b>tout de suite</b> chez tous vos clients. La durée d'essai s'applique aux <b>prochains</b> comptes créés.</p>
+<div class="box astuce"><b>Exemple de tarif :</b> un client avec 2 points paie 2 × 5 000 = 10 000 F par mois ; avec 3 points, il paie 3 × 4 000 = 12 000 F.</div>
+
+<h2 style="margin-top:8mm">11. Le mode démo</h2>
+<p><span class="tab">🧪 Mode démo</span> vous montre l'appli exactement comme vos clients la voient (saisie, caisse, journal, bilan…), sur vos propres points de démonstration. Parfait pour une présentation à un futur client. Pour revenir : menu ☰, <span class="tab">🛠️ Retour à mon espace fournisseur</span>.</p>
+</section>
+
+<section>
+<h2>12. Le rapport WhatsApp du matin</h2>
+<p>Chaque matin à <b>7 h</b>, vous recevez sur WhatsApp un résumé : nombre de clients (payants, en essai, expirés), revenu mensuel estimé, nouveaux comptes, clients à surveiller et <b>l'action du jour</b> (qui appeler en priorité). Le lundi, il y a en plus le bilan de la semaine. Il ne contient jamais les caisses de vos clients.</p>
+<div class="box attention">L'envoi passe par le service <b>TextMeBot</b>, payant après sa période d'essai (environ 1 $ par mois). Si le rapport n'arrive plus, vérifiez votre abonnement TextMeBot.</div>
+
+<h2 style="margin-top:8mm">13. Fin d'abonnement : ce qui se passe</h2>
+<table>
+<tr><th>Quand</th><th>Ce que voit le client</th></tr>
+<tr><td>5 jours avant la fin</td><td>Un bandeau en haut de l'appli et un bouton « Mon abonnement ». Ses agents sont prévenus la veille.</td></tr>
+<tr><td>Après la date de fin</td><td>La saisie est bloquée pour lui et ses agents. Il peut toujours <b>consulter</b> et <b>exporter</b> ses données : rien n'est perdu.</td></tr>
+<tr><td>Jusqu'à 2 jours après</td><td>Les opérations faites <b>hors ligne avant la date de fin</b> sont encore acceptées quand la connexion revient.</td></tr>
+<tr><td>Dès votre paiement enregistré</td><td>Tout se débloque.</td></tr>
+</table>
+
+<h2 style="margin-top:8mm">14. Aider un client</h2>
+<p><b>Un agent a oublié son code.</b> Le propriétaire lui en met un nouveau dans « Agents et réglages ».</p>
+<p><b>Le propriétaire a oublié son mot de passe, ou le provisoire est perdu.</b> Demandez-moi (Claude) de lui mettre un nouveau mot de passe provisoire, ou faites-le dans Supabase : <i>Authentication › Users</i>, cherchez son e-mail, puis « Send password recovery ».</p>
+<p><b>Il ne voit pas sa nouvelle date après paiement.</b> Qu'il ferme complètement l'appli et la rouvre, avec internet.</p>
+<p><b>Il a des opérations « en attente ».</b> Ce sont des saisies faites sans internet : elles partent seules au retour de la connexion. Qu'il ne se déconnecte pas avant.</p>
+<p><b>Il veut un mode d'emploi.</b> Envoyez-lui le lien du Guide des utilisateurs (partie 15).</p>
+</section>
+
+<section>
+<h2>15. Vos documents</h2>
+<p>Tous dans le menu <span class="tab">📚 Documents à télécharger</span>, avec des boutons pour copier les liens à envoyer.</p>
+<table>
+<tr><th>Document</th><th>Pour qui</th><th>Lien</th></tr>
+<tr><td>L'appli</td><td>Clients</td><td>agre9279.github.io/agence-mobile-pr</td></tr>
+<tr><td>Guide des utilisateurs (PDF)</td><td>Propriétaires et agents</td><td>…/agence-mobile-pr/Guide-utilisateurs.pdf</td></tr>
+<tr><td>Fiche de présentation (PDF)</td><td>Futurs clients (prospection)</td><td>…/agence-mobile-pr/Fiche-presentation.pdf</td></tr>
+<tr><td>Guide du fournisseur (PDF)</td><td>Vous seul</td><td>Ce document</td></tr>
+<tr><td>Logo</td><td>Affiches, photo de profil WhatsApp</td><td>…/agence-mobile-pr/logo.png</td></tr>
+</table>
+<p>Les clients trouvent aussi le Guide des utilisateurs sur l'écran de connexion et dans leur menu ☰ (« Mode d'emploi »).</p>
+
+<h2 style="margin-top:8mm">16. Votre routine conseillée</h2>
+<ul>
+<li><b>Chaque matin</b> : lisez le rapport WhatsApp de 7 h, puis ouvrez le <b>Tableau de bord</b> et traitez « À faire aujourd'hui ».</li>
+<li><b>À chaque paiement reçu</b> : ouvrez la fiche du client et enregistrez-le, avec la référence.</li>
+<li><b>Nouveaux clients</b> : appelez-les dans les 2 jours pour les aider à créer leurs agents et ouvrir leur première caisse.</li>
+<li><b>Fin d'essai</b> : relancez 2 ou 3 jours avant ; proposez le paiement à l'année (2 mois offerts).</li>
+<li><b>Inactifs</b> : un client qui n'utilise plus l'appli ne renouvellera pas. Proposez une formation.</li>
+<li><b>Chaque fin de mois</b> : exportez les paiements en Excel.</li>
+</ul>
+
+<div class="pied"><img src="../icon-192.png" alt="" style="width:18mm;vertical-align:middle"><br>Agence mobile Pro · Guide du fournisseur · document interne</div>
+</section>
+</body></html>
