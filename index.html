@@ -867,7 +867,8 @@ function renderFiche(){
     .map(([k,v])=>`<div><small>${k}</small><strong>${esc(v)}</strong></div>`).join('');
   $('#ffActions').innerHTML=(c.tel?`<button class="wa fWa" data-p="${esc(c.proprietaire)}">WhatsApp</button>`:'')+
     `<a class="btn-lien" href="mailto:${esc(c.email)}">✉️ ${esc(c.email)}</a>`+
-    `<button class="${c.suspendu?'':'red'} fSusp" data-p="${esc(c.proprietaire)}">${c.suspendu?'Réactiver le compte':'Suspendre le compte'}</button>`;
+    `<button class="${c.suspendu?'':'red'} fSusp" data-p="${esc(c.proprietaire)}">${c.suspendu?'Réactiver le compte':'Suspendre le compte'}</button>`+
+    `<button class="red fDel" data-p="${esc(c.proprietaire)}">🗑️ Supprimer le client</button>`;
   if(document.activeElement?.id!=='fMt')$('#fMt').value=$('#fMo').value==='Offert'?0:prixMois(+c.tarif||0,+$('#fM').value);
   const h=paies.filter(p=>p.proprietaire===c.proprietaire);
   $('#ffHist').innerHTML=h.length?'<thead><tr><th>Date</th><th class="num">Montant</th><th>Durée</th><th>Moyen</th><th>Référence</th><th>Valable jusqu\'au</th></tr></thead><tbody>'+
@@ -1114,7 +1115,16 @@ $('#ffActions').addEventListener('click',async e=>{const b=e.target.closest('but
     if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent=c.suspendu?'Confirmer la réactivation':'Confirmer la suspension';return}
     const {error}=await sb.rpc('am_admin_suspendre',{p:c.proprietaire,s:!c.suspendu});
     if(error)return say(errTxt(error),1,'#msgAdm');
-    await loadAdmin();say(c.suspendu?`Compte de ${c.nom} réactivé.`:`Compte de ${c.nom} suspendu : sa saisie est bloquée.`,0,'#msgAdm')}});
+    await loadAdmin();say(c.suspendu?`Compte de ${c.nom} réactivé.`:`Compte de ${c.nom} suspendu : sa saisie est bloquée.`,0,'#msgAdm')}
+  if(b.classList.contains('fDel')){
+    const np=paies.filter(p=>p.proprietaire===c.proprietaire).length;
+    const t=prompt(`Supprimer définitivement le client « ${c.nom} » (${c.email}) ?\n\nSeront effacés : ses ${c.points} point(s), ses ${c.agents} agent(s), toutes ses opérations et journées, son abonnement${np?` et l'historique de ses ${np} paiement(s) (exportez d'abord vos paiements en Excel si besoin)`:''}.\nCette action est définitive.\n\nTapez SUPPRIMER pour confirmer :`);
+    if(t===null)return;if(t.trim().toUpperCase()!=='SUPPRIMER')return say('Suppression annulée : il fallait taper SUPPRIMER.',1,'#msgAdm');
+    b.disabled=true;say('Suppression en cours…',0,'#msgAdm');
+    try{const r=await callComptes({action:'admin_supprimer_client',proprietaire:c.proprietaire});
+      ficheId=null;$('#fFiche').hidden=true;await loadAdmin();
+      say(`Client « ${c.nom} » supprimé.`+(r.compte_supprime?'':' Son compte de connexion est gardé, car il est aussi client de Commerce Pro.'),0,'#msgAdm');window.scrollTo(0,0)}
+    catch(err){b.disabled=false;say('Suppression impossible : '+errTxt(err),1,'#msgAdm')}}});
 $('#pXls').onclick=()=>{const wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,sheet([['Date','Client','E-mail','Montant','Durée (mois)','Moyen','Référence','Valable jusqu\'au'],
     ...paies.map(p=>[new Date(p.created_at).toLocaleDateString('fr-FR'),p.nom,p.email,+p.montant,p.mois,p.moyen,p.reference,dateFr(p.nouvelle_fin)])],[12,22,28,12,12,14,18,16]),'Paiements');
