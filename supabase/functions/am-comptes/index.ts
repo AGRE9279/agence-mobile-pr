@@ -6,7 +6,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 // action "admin_creer_client" : l'administrateur (fournisseur) crée un compte client avec un mot de passe provisoire.
 // action "admin_supprimer_client" : l'administrateur supprime un client (ses points, ses agents, son abonnement).
 //   Le compte de connexion n'est supprimé que s'il n'a plus rien dans Commerce Pro (comptes partagés entre les deux applis).
-// actions "creer_agent", "mot_de_passe", "activer" : réservées au propriétaire du point (jeton requis).
+// actions "creer_agent", "mot_de_passe", "activer", "supprimer_agent" : réservées au propriétaire du point (jeton requis).
 
 const DOMAINE_AGENT = "agents.example.com";
 const cors = {
@@ -148,6 +148,18 @@ Deno.serve(async (req) => {
     if (mdp.length < 6) return erreur("Le code d'accès doit avoir au moins 6 caractères");
     const { error } = await admin.auth.admin.updateUserById(cible, { password: mdp });
     return error ? erreur("Changement impossible", 500) : rep({ ok: true });
+  }
+  if (action === "supprimer_agent") {
+    // L'agent quitte le point : plus de connexion, identifiant libéré, historique (opérations, points du soir) conservé.
+    const { error: ed } = await admin.from("am_membres").delete().eq("user_id", cible).eq("agence_id", agenceId).eq("role", "agent");
+    if (ed) return erreur("Suppression de l'agent impossible", 500);
+    const { count: autres } = await admin.from("am_membres").select("user_id", { count: "exact", head: true }).eq("user_id", cible);
+    if ((autres ?? 0) > 0) return rep({ ok: true, compte_supprime: false }); // encore agent d'un autre point
+    const { count: nops } = await admin.from("am_operations").select("id", { count: "exact", head: true }).eq("agent_id", cible);
+    if ((nops ?? 0) === 0 && await supprimerSiVide(cible)) return rep({ ok: true, compte_supprime: true });
+    // A déjà saisi des opérations : on garde le compte pour l'historique, bloqué, avec un e-mail qui libère l'identifiant.
+    const { error: eb } = await admin.auth.admin.updateUserById(cible, { email: `supprime-${cible}@${DOMAINE_AGENT}`, ban_duration: "876000h" });
+    return eb ? erreur("Agent retiré du point, mais blocage du compte impossible", 500) : rep({ ok: true, compte_supprime: false });
   }
   if (action === "activer") {
     const actif = b.actif === true;

@@ -16,7 +16,7 @@ Appli de gestion pour points Mobile Money (Côte d'Ivoire / Afrique francophone)
 - Triggers : `am_apres_agence` (le créateur devient propriétaire), `am_avant_operation` (remplit agent_id / agent_nom).
 - Règles : un agent ne supprime que ses opérations d'une journée ouverte ; personne ne saisit sur une journée clôturée ; seul le propriétaire rouvre.
 - Temps réel sur am_operations et am_jours.
-- Edge function `am-comptes` (verify_jwt false, auth vérifiée dans le code) : actions inscription, creer_agent, mot_de_passe, activer.
+- Edge function `am-comptes` (verify_jwt false, auth vérifiée dans le code) : actions inscription, creer_agent, mot_de_passe, activer, supprimer_agent (retire l'agent du point ; supprime son compte s'il n'a aucune opération, sinon le bloque et change son e-mail en `supprime-<id>@agents.example.com` pour libérer l'identifiant ; historique conservé). Source : `supabase/functions/am-comptes/index.ts`, à redéployer après chaque changement.
 - Les agents se connectent avec un pseudo-e-mail `<identifiant>@agents.example.com`.
 - Inscription publique Supabase non utilisée par l'appli (comptes créés par la fonction).
 

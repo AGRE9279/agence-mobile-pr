@@ -222,7 +222,7 @@ body.fourn .cli,body.fourn .dnav,body.fourn #aboBand,body:not(.fourn) .adm,body.
     </form>
     <p class="msg" id="mLogin" role="status"></p>
     <p class="mut">Les agents reçoivent leur identifiant et leur code d'accès du propriétaire.</p>
-    <p style="text-align:center;margin-top:18px"><a href="Guide-utilisateurs.pdf?v=2026-12-01" target="_blank" rel="noopener">📄 Télécharger le mode d'emploi (PDF)</a></p>
+    <p style="text-align:center;margin-top:18px"><a href="Guide-utilisateurs.pdf?v=2026-12-01b" target="_blank" rel="noopener">📄 Télécharger le mode d'emploi (PDF)</a></p>
   </div></div>
 </section>
 
@@ -531,7 +531,7 @@ body.fourn .cli,body.fourn .dnav,body.fourn #aboBand,body:not(.fourn) .adm,body.
   <h2>Documents à télécharger</h2>
   <div class="docs">
     <a href="Guide-fournisseur.pdf" download><b>📘 Guide du fournisseur</b><small>Pour vous seul (PDF)</small></a>
-    <a href="Guide-utilisateurs.pdf?v=2026-12-01" download><b>📄 Guide des utilisateurs</b><small>Pour vos clients et leurs agents (PDF)</small></a>
+    <a href="Guide-utilisateurs.pdf?v=2026-12-01b" download><b>📄 Guide des utilisateurs</b><small>Pour vos clients et leurs agents (PDF)</small></a>
     <a href="Fiche-presentation.pdf" download><b>📣 Fiche de présentation</b><small>Pour vos futurs clients (PDF)</small></a>
     <a href="logo.png" download="Agence-mobile-Pro-logo.png"><b>🖼️ Logo</b><small>Affiches, photo de profil WhatsApp (PNG)</small></a>
   </div>
@@ -940,7 +940,8 @@ async function loadAgents(){
   $('#agList').innerHTML=(data||[]).map(a=>a.role==='proprietaire'?`<tr><td>${esc(a.nom)}</td><td>—</td><td>Propriétaire</td><td></td></tr>`:
     `<tr><td>${esc(a.nom)}</td><td>${esc(a.identifiant)}</td><td>${a.actif?'<span class="st o">Actif</span>':'<span class="st c">Désactivé</span>'}</td>
      <td><div class="actions" style="margin:0"><input class="pw" data-u="${esc(a.user_id)}" placeholder="Nouveau code" style="max-width:150px;min-height:36px"><button class="sm setpw" data-u="${esc(a.user_id)}">Changer le code</button>
-     <button class="sm ${a.actif?'red':''} act" data-u="${esc(a.user_id)}" data-a="${a.actif?'0':'1'}">${a.actif?'Désactiver':'Réactiver'}</button></div></td></tr>`).join('');
+     <button class="sm ${a.actif?'red':''} act" data-u="${esc(a.user_id)}" data-a="${a.actif?'0':'1'}">${a.actif?'Désactiver':'Réactiver'}</button>
+     <button class="sm suppr" data-u="${esc(a.user_id)}" data-n="${esc(a.nom)}">🗑️ Supprimer</button></div></td></tr>`).join('');
 }
 async function callComptes(body){
   if(DEMO)throw new Error('En démonstration, la création et la gestion des comptes sont désactivées.');
@@ -1291,7 +1292,11 @@ $('#fAgent').addEventListener('submit',async e=>{e.preventDefault();say('Créati
 $('#agList').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const u=b.dataset.u;
   try{if(b.classList.contains('setpw')){const v=document.querySelector(`.pw[data-u="${CSS.escape(u)}"]`).value;await callComptes({action:'mot_de_passe',agence_id:cur.id,user_id:u,motdepasse:v});say('Code changé. Nouveau code : '+v,0,'#msgA')}
     else if(b.classList.contains('act')){await callComptes({action:'activer',agence_id:cur.id,user_id:u,actif:b.dataset.a==='1'});say(b.dataset.a==='1'?'Agent réactivé.':'Agent désactivé : il ne peut plus se connecter.',0,'#msgA')}
-    loadAgents()}catch(err){say(errTxt(err),1,'#msgA')}});
+    else if(b.classList.contains('suppr')){
+      if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmer la suppression';b.classList.add('red');return}
+      b.disabled=true;await callComptes({action:'supprimer_agent',agence_id:cur.id,user_id:u});
+      say(`Agent « ${b.dataset.n} » supprimé : il ne peut plus se connecter et son identifiant est libre. Ses opérations et points passés restent dans l'historique.`,0,'#msgA')}
+    loadAgents()}catch(err){b.disabled=false;say(/Action inconnue/i.test(err.message||'')?'La suppression d\'agent n\'est pas encore activée sur le serveur. Contactez votre fournisseur.':errTxt(err),1,'#msgA')}});
 $('#sSave').onclick=async()=>{const ops=[...new Set($('#sOps').value.split('\n').map(x=>x.trim()).filter(Boolean))];
   if(!ops.length)return say('Indiquez au moins un opérateur.',1,'#msgS');
   const patch={nom:$('#sNom').value.trim()||cur.nom,operateurs:ops,whatsapp:$('#sWa').value.replace(/\D/g,'')||null};
@@ -1343,11 +1348,11 @@ $('#fNouv').addEventListener('submit',async e=>{e.preventDefault();
 
 /* ---------- Espace fournisseur ---------- */
 // Documents : liens à copier ; mode d'emploi pour les clients
-{const L=[['L\'appli','./'],['Démo sans compte (pour vos prospects)','./?demo'],['Guide des utilisateurs','Guide-utilisateurs.pdf?v=2026-12-01'],['Fiche de présentation','Fiche-presentation.pdf']].map(([n,f])=>[n,new URL(f,location.href).href]);
+{const L=[['L\'appli','./'],['Démo sans compte (pour vos prospects)','./?demo'],['Guide des utilisateurs','Guide-utilisateurs.pdf?v=2026-12-01b'],['Fiche de présentation','Fiche-presentation.pdf']].map(([n,f])=>[n,new URL(f,location.href).href]);
  $('#dLiens').innerHTML=L.map(([n,u],i)=>`<div><b>${esc(n)}</b> <code>${esc(u)}</code> <button class="sm" data-copie="${i}">Copier</button></div>`).join('');
  $('#dLiens').onclick=async e=>{const b=e.target.closest('[data-copie]');if(!b)return;const u=L[+b.dataset.copie][1];
    try{await navigator.clipboard.writeText(u);say('Lien copié : collez-le dans WhatsApp.',0,'#msgDocs')}catch(_){prompt('Copiez le lien :',u)}};
- $('#mGuide').onclick=()=>{menu(false);open('Guide-utilisateurs.pdf?v=2026-12-01','_blank')}}
+ $('#mGuide').onclick=()=>{menu(false);open('Guide-utilisateurs.pdf?v=2026-12-01b','_blank')}}
 $('#vDemo').onclick=()=>{menu(false);modeFourn(false)};
 $('#vFourn').onclick=()=>{menu(false);modeFourn(true)};
 $('#tAdmin').addEventListener('click',e=>{const g=e.target.closest('[data-go2]');if(g)aller(g.dataset.go2)});
