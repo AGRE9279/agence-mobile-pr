@@ -111,6 +111,7 @@ td.num,th.num{text-align:right}tfoot td{font-weight:800;border-top:2px solid var
 .card .c{font-size:30px;font-weight:800;font-stretch:115%;color:var(--cash);white-space:nowrap}
 .st{font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;display:inline-block}
 .st.o{background:#dff5e8;color:#0b6b3a}.st.c{background:#ffe1e6;color:#b0001f}
+.card .st{font-size:13px;font-stretch:100%;white-space:nowrap}.card .st.c{color:#b0001f}
 .totbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
 .totbar div{background:var(--brand);color:#fff;border-radius:6px;padding:12px 16px;flex:1 1 160px}
 .totbar small{display:block;color:#dfe6ff}.totbar strong{font-size:24px;font-weight:800;white-space:nowrap}
@@ -152,6 +153,12 @@ body.fourn .cli,body.fourn .dnav,body.fourn #aboBand,body:not(.fourn) .adm,body.
 .rgrp{margin:6px 0 18px}.rgrp h3{margin:0 0 4px}
 .btn-lien{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--ink);border-radius:4px;font-weight:600;text-decoration:none;color:inherit;font-size:15px}
 .btn-lien.wa{background:#1fa855;border-color:#1fa855;color:#fff}
+/* point du soir (mode rapide) */
+.verdict{font-size:clamp(21px,3.2vw,32px);line-height:1.2;font-weight:800;font-stretch:112%;padding:14px 18px;border-radius:6px;margin:4px 0 16px;color:#fff;background:var(--t)}
+.ptin input{font-size:20px;font-weight:700}
+.alerte{background:#fff1d6;color:#7a4a00;border-left:6px solid #f59e0b;padding:10px 14px;border-radius:4px;font-weight:600;margin:0 0 14px}
+.ptin input:disabled{opacity:.75}
+.step{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:16px;margin-right:8px;vertical-align:1px}
 /* caisse découpée en 4 parties sur téléphone */
 .mini{display:none}
 .pt0{padding-top:0}
@@ -253,6 +260,7 @@ body.fourn .cli,body.fourn .dnav,body.fourn #aboBand,body:not(.fourn) .adm,body.
     <button id="today">Aujourd'hui</button>
   </div>
 </div></header>
+<div class="abo" id="demoBand" role="status" hidden><div class="wrap"><span>🧪 <b>Démonstration</b> : chiffres fictifs, rien n'est envoyé au serveur.</span><span class="actions" style="margin:0"><button class="sm" id="demoReset">Remettre la démo à zéro</button><button class="sm" id="demoQuit">Quitter la démo</button></span></div></div>
 <div class="abo" id="aboBand" role="status" hidden><div class="wrap"><span id="aboTxt"></span><button class="sm" id="aboGo" hidden>Mon abonnement</button></div></div>
 <!-- Menu latéral -->
 <div class="fond" id="menuFond" hidden></div>
@@ -269,7 +277,9 @@ body.fourn .cli,body.fourn .dnav,body.fourn #aboBand,body:not(.fourn) .adm,body.
   <button class="adm" id="vDemo" hidden><span aria-hidden="true">🧪</span>Mode démo (vue de mes clients)</button>
   <button class="admx" id="vFourn" hidden><span aria-hidden="true">🛠️</span>Retour à mon espace fournisseur</button>
   <!-- Interface des clients (propriétaires et agents) -->
-  <p class="mgrp cli">Caisse du jour</p>
+  <p class="mgrp cli">Point du soir</p>
+  <button class="cli" data-go="point"><span aria-hidden="true">🌙</span>Point du soir (rapide)</button>
+  <p class="mgrp cli">Saisie détaillée (facultatif)</p>
   <button class="cli" data-go="caisse:saisie"><span aria-hidden="true">➕</span>Saisie d'une opération</button>
   <button class="cli" data-go="caisse:caisse"><span aria-hidden="true">💰</span>Caisse et float</button>
   <button class="cli" data-go="caisse:journal"><span aria-hidden="true">📋</span>Journal du jour<em id="nJ"></em></button>
@@ -283,8 +293,42 @@ body.fourn .cli,body.fourn .dnav,body.fourn #aboBand,body:not(.fourn) .adm,body.
   <button id="logout"><span aria-hidden="true">🚪</span>Déconnexion</button>
 </nav>
 
+<!-- Point du soir : pas de saisie des opérations, seulement les soldes -->
+<div id="tPoint" hidden>
+<section class="band"><div class="wrap">
+  <h2>Point du soir <span class="badge" id="ptBadge" hidden>Point validé</span></h2>
+  <p class="mut" style="margin-top:-6px">Inutile de noter chaque dépôt ou retrait : le soir, comptez vos espèces et relevez le solde de chaque téléphone. L'appli fait le calcul.</p>
+  <h3 style="margin-top:18px"><span class="step">1</span>Soldes du matin</h3>
+  <p class="mut" id="ptDepTxt"></p>
+  <p class="alerte" id="ptVieux" role="alert" hidden></p>
+  <div class="cols3 ptin" id="ptDep"></div>
+  <h3 style="margin-top:8px"><span class="step">2</span>Ce soir : espèces comptées et soldes relevés</h3>
+  <div class="cols3 ptin" id="ptSoir"></div>
+  <h3 style="margin-top:8px"><span class="step">3</span>Mouvements du jour <span class="mut" style="font-weight:400">(facultatif)</span></h3>
+  <div class="cols3 ptin">
+    <div class="f"><label for="ptApp">Apport reçu du patron (espèces ou float)</label><input id="ptApp" data-mv="apport" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+    <div class="f"><label for="ptSor">Sorties : versement au patron, dépenses</label><input id="ptSor" data-mv="sortie" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+    <div class="f"><label for="ptCom">Commissions du jour (si vous les connaissez)</label><input id="ptCom" data-mv="com" type="number" min="0" step="1" inputmode="numeric" placeholder="inconnues"></div>
+  </div>
+</div></section>
+<section class="band sec-bilan"><div class="wrap">
+  <h2>Résultat</h2>
+  <div class="verdict" id="ptVerdict"></div>
+  <div class="bil" id="ptRes"></div>
+  <div class="scroll"><table id="ptTab"></table></div>
+  <p class="mut">Le total « espèces + soldes » ne change pas quand un client dépose ou retire : il bouge seulement avec les apports, les sorties et les commissions. Un chiffre négatif signale un manque.</p>
+  <div class="actions">
+    <button class="red" id="ptOk">Valider le point du soir</button>
+    <button id="ptRe" hidden>Rouvrir le point</button>
+    <button class="wa" id="ptWa">Envoyer par WhatsApp</button>
+    <button class="blk" id="ptXls">Exporter en Excel</button>
+  </div>
+  <p class="msg" id="msgPt" role="status"></p>
+</div></section>
+</div>
+
 <!-- Caisse -->
-<div id="tCaisse" data-s="saisie">
+<div id="tCaisse" data-s="saisie" hidden>
 <section class="band s-top"><div class="wrap grid">
   <form id="form" class="s-saisie" autocomplete="off">
     <h2>Nouvelle opération</h2>
@@ -508,7 +552,80 @@ const DOM_AGENT='agents.example.com';
 const ABO={prix:5000,prixReseau:4000,seuilReseau:3,rappel:5,
   payerWa:'2250595955803',          // numéro WhatsApp du fournisseur, indicatif compris
   payerNum:'Wave au 07 77 35 15 17'}; // texte affiché au client
-const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'am-pro-auth'}});
+/* Démonstration sans compte : adresse de l'appli + ?demo. Faux serveur en mémoire (gardé dans le
+   téléphone sous les clés « demo: »), jamais relié à Supabase. Sert à montrer l'appli aux prospects. */
+const DEMO=new URLSearchParams(location.search).has('demo');
+function demoClient(){
+  const KEY='demo:db',OPS=['Orange Money','MTN MoMo','Moov Money','Wave'];
+  const USER={id:'demo-u1',email:'demo@exemple.ci',user_metadata:{nom:'Koffi (démo)'}};
+  const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv-SE')};
+  const uid=()=>'demo-'+Math.random().toString(36).slice(2)+Date.now().toString(36);
+  function construire(){
+    let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+    const db={am_agences:[],am_membres:[],am_jours:[],am_operations:[],am_paiements:[],am_reglages:[{id:1,prix_point:5000,prix_reseau:4000,seuil_reseau:3,essai_jours:7,payer_num:'Wave au 07 77 35 15 17',payer_wa:'2250595955803'}]};
+    const pts=[['demo-a1','Agence Cocody Centre','Awa','awa.cocody',{cash:350000,f:{'Orange Money':250000,'MTN MoMo':180000,'Moov Money':120000,'Wave':200000}},-1],
+               ['demo-a2','Agence Yopougon Marché','Moussa','moussa.yop',{cash:280000,f:{'Orange Money':200000,'MTN MoMo':150000,'Moov Money':90000,'Wave':160000}},0]];
+    for(const [id,nom,agent,ident,depart,dernier] of pts){
+      db.am_agences.push({id,nom,operateurs:[...OPS],whatsapp:null,proprietaire:USER.id});
+      db.am_membres.push({user_id:USER.id,agence_id:id,role:'proprietaire',nom:'Koffi',identifiant:null,actif:true,created_at:day(-30)},
+                         {user_id:'demo-'+ident,agence_id:id,role:'agent',nom:agent,identifiant:ident,actif:true,created_at:day(-29)});
+      let cur=JSON.parse(JSON.stringify(depart));
+      for(let n=-7;n<=dernier;n++){
+        const dep=JSON.parse(JSON.stringify(cur)),soir={cash:dep.cash,f:{...dep.f}};
+        for(const o of OPS){const net=Math.round((rnd()*0.4-0.19)*dep.f[o]/500)*500;soir.f[o]-=net;soir.cash+=net}   // dépôts et retraits du jour
+        const com=Math.round((1500+rnd()*3000)/50)*50;soir.f['Orange Money']+=com;                                        // commissions versées sur le solde
+        let apport=0,sortie=0;
+        if(n===-6){apport=100000;soir.f['MTN MoMo']+=apport}
+        if(n===-4){sortie=200000;soir.cash-=sortie}
+        if(n===-3)soir.cash-=2000;                                                                                       // un petit manque, pour l'exemple
+        db.am_jours.push({agence_id:id,jour:day(n),ouv:dep,compte:soir.cash,fin:{cash:soir.cash,f:soir.f,mode:'rapide',apport,sortie,com:null},clos:true,clos_par:agent,clos_at:day(n)+'T19:30:00Z'});
+        cur=soir;
+      }
+    }
+    return db;
+  }
+  let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!db)db=construire();
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};save();
+  function Q(table){
+    const f=[];let ord=null,lim=null,rng=null,one=null,op='select',payload=null,conflict=null;
+    const b={select(){return b},eq(c,v){f.push(r=>r[c]===v);return b},in(c,v){f.push(r=>v.includes(r[c]));return b},
+      lt(c,v){f.push(r=>r[c]<v);return b},gte(c,v){f.push(r=>r[c]>=v);return b},lte(c,v){f.push(r=>r[c]<=v);return b},
+      not(c){f.push(r=>r[c]!==null&&r[c]!==undefined);return b},order(c,o){ord=[c,o?.ascending!==false];return b},
+      limit(n){lim=n;return b},range(a,z){rng=[a,z];return b},maybeSingle(){one=1;return b},single(){one=1;return b},
+      insert(p){op='insert';payload=p;return b},upsert(p,o){op='upsert';payload=p;conflict=o?.onConflict;return b},
+      update(p){op='update';payload=p;return b},delete(){op='delete';return b},
+      then(ok,ko){return Promise.resolve().then(run).then(ok,ko)}};
+    function run(){
+      const t=db[table]=db[table]||[];
+      if(op==='insert'){const arr=[].concat(payload).map(r=>({id:r.id||uid(),created_at:new Date().toISOString(),...JSON.parse(JSON.stringify(r))}));t.push(...arr);
+        if(table==='am_agences')arr.forEach(a=>{a.operateurs=a.operateurs||[...OPS];db.am_membres.push({user_id:USER.id,agence_id:a.id,role:'proprietaire',nom:'Koffi',identifiant:null,actif:true,created_at:new Date().toISOString()})});
+        save();return{data:one?{...arr[0]}:arr,error:null}}
+      if(op==='upsert'){const keys=(conflict||'id').split(','),r=JSON.parse(JSON.stringify(payload)),i=t.findIndex(x=>keys.every(k=>x[k]===r[k]));
+        if(i>=0)t[i]={...t[i],...r};else t.push(r);save();return{data:null,error:null}}
+      let list=t.filter(r=>f.every(fn=>fn(r)));
+      if(op==='update'){list.forEach(r=>Object.assign(r,JSON.parse(JSON.stringify(payload))));save();return{data:null,error:null}}
+      if(op==='delete'){db[table]=t.filter(r=>!list.includes(r));save();return{data:null,error:null}}
+      list=JSON.parse(JSON.stringify(list));
+      if(table==='am_membres')list.forEach(m=>m.am_agences=JSON.parse(JSON.stringify(db.am_agences.find(a=>a.id===m.agence_id)||null)));
+      if(ord)list.sort((x,y)=>(x[ord[0]]>y[ord[0]]?1:x[ord[0]]<y[ord[0]]?-1:0)*(ord[1]?1:-1));
+      if(rng)list=list.slice(rng[0],rng[1]+1);if(lim!=null)list=list.slice(0,lim);
+      return one?{data:list[0]||null,error:null}:{data:list,error:null};
+    }
+    return b;
+  }
+  let cb=()=>{};
+  return{from:Q,
+    rpc(n){const nb=db.am_agences.filter(a=>a.proprietaire===USER.id).length;
+      return Promise.resolve({data:n==='am_abo_statut'?{fin:day(60),formule:'pro',points:nb,tarif:nb*(nb>=3?4000:5000),suspendu:false}:n==='am_suis_admin'?false:null,error:null})},
+    auth:{getSession:()=>Promise.resolve({data:{session:{user:USER,access_token:'demo'}}}),
+      signInWithPassword:()=>Promise.resolve({data:{user:USER},error:null}),
+      signOut:()=>{cb('SIGNED_OUT');return Promise.resolve({error:null})},
+      updateUser:()=>Promise.resolve({data:{user:USER},error:null}),
+      onAuthStateChange(f){cb=f;return{data:{subscription:{unsubscribe(){}}}}}},
+    channel(){const c={on(){return c},subscribe(){return c}};return c},removeChannel(){}};
+}
+const sb=DEMO?demoClient():supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'am-pro-auth'}});
 
 /* ================= OUTILS ================= */
 const $=s=>document.querySelector(s);
@@ -518,7 +635,8 @@ const iso=d=>d.toLocaleDateString('sv-SE');
 const shift=(ds,n)=>{const d=new Date(ds+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)};
 const longDate=ds=>new Date(ds+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
-const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LSP=DEMO?'demo:':''; // la démo garde ses données à part, sans toucher à celles d'un vrai compte
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(LSP+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(LSP+k,JSON.stringify(v))}catch(e){}}};
 function say(t,err,el='#msg'){const m=$(el);if(!m)return;m.textContent=t;m.className='msg'+(err?' err':'')}
 const errTxt=e=>{const s=(e&&(e.message||e.erreur))||String(e);if(/row-level security|42501/i.test(s))return'Action non autorisée (journée clôturée, abonnement expiré ou droits insuffisants).';if(/Failed to fetch|NetworkError|network/i.test(s))return'Pas de connexion Internet.';if(/Invalid login/i.test(s))return'Identifiant ou code incorrect.';return s};
 const TYPES={
@@ -536,6 +654,7 @@ let role='agent';
 let date=iso(new Date()),ops=[],jour={},vue='caisse',chan=null;
 let outbox=LS.get('am-outbox',[]);
 let abo=null,admin=false,clients=[];
+let prev=null;          // dernier point validé avant la date affichée : {jour, fin}
 const isOwner=()=>role==='proprietaire';
 const cacheKey=()=>`am-cache:${cur?.id}:${date}`;
 
@@ -577,14 +696,15 @@ async function loadMembres(){
 }
 async function load(quiet){
   if(!cur)return;
-  const c=LS.get(cacheKey(),null);if(c&&!quiet){ops=c.ops;jour=c.jour;render()}
+  const c=LS.get(cacheKey(),null);if(c&&!quiet){ops=c.ops;jour=c.jour;prev=c.prev||null;render()}
   try{
-    const [a,b]=await Promise.all([
+    const [a,b,p]=await Promise.all([
       sb.from('am_operations').select('*').eq('agence_id',cur.id).eq('jour',date).order('t').limit(2000),
-      sb.from('am_jours').select('*').eq('agence_id',cur.id).eq('jour',date).maybeSingle()]);
+      sb.from('am_jours').select('*').eq('agence_id',cur.id).eq('jour',date).maybeSingle(),
+      sb.from('am_jours').select('jour,fin').eq('agence_id',cur.id).lt('jour',date).not('fin','is',null).order('jour',{ascending:false}).limit(1).maybeSingle()]);
     if(a.error)throw a.error;if(b.error)throw b.error;
-    ops=a.data||[];jour=b.data||{};LS.set(cacheKey(),{ops,jour});
-  }catch(e){if(!c){ops=[];jour={}}}
+    ops=a.data||[];jour=b.data||{};prev=p.error?prev:(p.data||null);LS.set(cacheKey(),{ops,jour,prev});
+  }catch(e){if(!c){ops=[];jour={};prev=null}}
   render();
 }
 function subscribe(){
@@ -622,6 +742,100 @@ function calc(list,j,opsList){
   Object.values(per).forEach(p=>p.fin=p.ouv+p.fl);
   const cash=(+ouv.cash||0)+cin-cout,has=j.compte!==undefined&&j.compte!==null&&j.compte!=='';
   return{ouv,cin,cout,com,cash,per,ag,n:list.length,compte:has?+j.compte:null,ecart:has?+j.compte-cash:null};
+}
+
+/* ================= POINT DU SOIR (mode rapide) =================
+   Le total espèces + floats ne bouge pas avec les dépôts et retraits des clients :
+   différence = total du soir − total du matin − apports + sorties (= commissions, ou un écart). */
+const sg=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v));
+function calcPoint(dep,soir,mv,ops){
+  dep=dep||{};soir=soir||{};mv=mv||{};
+  const val=v=>v===null||v===undefined||v===''?null:+v;
+  const L=[['Espèces',+dep.cash||0,val(soir.cash)],...(ops||[]).map(o=>[o,+(dep.f?.[o])||0,val(soir.f?.[o])])];
+  const manque=L.filter(l=>l[2]===null).map(l=>l[0]);
+  const tDep=L.reduce((s,l)=>s+l[1],0),tSoir=L.reduce((s,l)=>s+(l[2]||0),0);
+  const app=+mv.apport||0,sor=+mv.sortie||0,com=val(mv.com);
+  const res=tSoir-tDep-app+sor,ecart=com===null?null:res-com;
+  return{L,manque,tDep,tSoir,app,sor,com,res,ecart,diff:ecart??res,cash:L[0][2]};
+}
+function verdict(p){
+  if(p.manque.length)return['À compléter : '+p.manque.join(', '),'#6b7280'];
+  const v=p.diff;
+  if(v===0)return['✅ Caisse juste','#0b8a4a'];
+  if(v<0)return[`🔴 Manque de ${fmt(-v)} FCFA`,'#e4002b'];
+  return p.ecart===null?[`🟢 +${fmt(v)} FCFA (commissions reçues sur les soldes, ou excédent)`,'#0b8a4a']:[`🟡 Excédent de ${fmt(v)} FCFA`,'#c98a00'];
+}
+const ptDraftKey=()=>`am-pt:${cur?.id}:${date}`;
+// Soldes du matin : ceux enregistrés pour la journée, sinon ceux du dernier point validé.
+function ptSource(j){
+  const o=j.ouv,has=o&&(+o.cash||Object.values(o.f||{}).some(v=>+v));
+  if(has)return{v:{cash:+o.cash||0,f:{...(o.f||{})}},src:'jour'};
+  if(prev?.fin)return{v:{cash:+prev.fin.cash||0,f:{...(prev.fin.f||{})}},src:prev.jour};
+  return{v:{cash:0,f:{}},src:null};
+}
+let ptKey='';
+function renderPoint(){
+  if(!cur)return;
+  const j=viewJour(),clos=!!j.clos,fin=j.fin?.mode==='rapide'?j.fin:null,src=ptSource(j),ops=cur.operateurs||[];
+  const key=[cur.id,date,clos,JSON.stringify(fin),ops.join('|'),src.src,JSON.stringify(src.v),aboExpire()].join('#');
+  if(key!==ptKey&&!document.activeElement?.matches?.('#tPoint input')){ptKey=key;buildPoint(j,src,fin,clos,ops)}
+  updPoint();
+}
+function buildPoint(j,src,fin,clos,ops){
+  const d=clos?null:LS.get(ptDraftKey(),null);
+  let dep=src.v,soir={cash:null,f:{}},mv={};
+  if(fin){dep=j.ouv||dep;soir={cash:fin.cash,f:fin.f||{}};mv=fin}
+  if(d){dep=d.dep;soir=d.soir;mv=d.mv}
+  const v=x=>x===null||x===undefined||x===''?'':x;
+  const champ=(g,i,lab,val,op)=>`<div class="f"><label for="pt_${g}_${i}">${lab}</label><input id="pt_${g}_${i}" data-g="${g}"${op!=null?` data-op="${esc(op)}"`:''} type="number" min="0" step="1" inputmode="numeric" value="${v(val)}"></div>`;
+  $('#ptDep').innerHTML=champ('dep','c','Espèces le matin',dep.cash)+ops.map((o,i)=>champ('dep',i,'Solde '+esc(o)+' le matin',dep.f?.[o]??'',o)).join('');
+  $('#ptSoir').innerHTML=champ('soir','c','Espèces comptées ce soir',soir.cash)+ops.map((o,i)=>champ('soir',i,'Solde '+esc(o)+' ce soir',soir.f?.[o],o)).join('');
+  $('#ptApp').value=v(mv.apport||'');$('#ptSor').value=v(mv.sortie||'');$('#ptCom').value=v(mv.com);
+  $('#ptDepTxt').textContent=fin?'Soldes du matin enregistrés avec le point.'
+    :src.src==='jour'?'Soldes du matin enregistrés pour cette journée.'
+    :src.src?`Repris automatiquement du point du ${dateFr(src.src)}. Corrigez seulement s'il y a eu un changement.`
+    :'Premier point : saisissez une seule fois vos espèces et vos soldes du matin. Ensuite, l\'appli les reprend toute seule chaque jour.';
+  // Soldes repris d'un point plus ancien que la veille : l'argent a pu bouger entre-temps.
+  const vieux=!fin&&src.src&&src.src!=='jour'&&src.src<shift(date,-1);
+  $('#ptVieux').hidden=!vieux;
+  if(vieux){const n=joursEntre(src.src,date)-1;
+    $('#ptVieux').textContent=`⚠️ Attention : le dernier point validé date du ${dateFr(src.src)} (${n} jour${n>1?'s':''} sans point). Vérifiez vos espèces et vos soldes du matin avant de continuer, sinon le résultat sera faux.`}
+  const bloq=clos||aboExpire();
+  $('#tPoint').querySelectorAll('input').forEach(i=>i.disabled=bloq);
+  $('#ptBadge').hidden=!clos;$('#ptOk').hidden=clos;$('#ptRe').hidden=!(clos&&isOwner());
+  $('#ptOk').disabled=aboExpire();$('#ptRe').disabled=aboExpire();
+  if(clos)say(isOwner()?'Point validé'+(j.clos_par?' par '+j.clos_par:'')+'. Pour corriger : « Rouvrir le point ».':'Point validé'+(j.clos_par?' par '+j.clos_par:'')+'. Seul le propriétaire peut le rouvrir.',0,'#msgPt');
+}
+function readPoint(){
+  const num=el=>el.value===''?null:Math.round(+el.value);
+  const dep={cash:0,f:{}},soir={cash:null,f:{}};
+  $('#tPoint').querySelectorAll('[data-g]').forEach(i=>{const o=i.dataset.g==='dep'?dep:soir,x=num(i),val=i.dataset.g==='dep'?(x||0):x;if(i.dataset.op!==undefined)o.f[i.dataset.op]=val;else o.cash=val});
+  return{dep,soir,mv:{apport:num($('#ptApp'))||0,sortie:num($('#ptSor'))||0,com:num($('#ptCom'))}};
+}
+function updPoint(){
+  if(!cur)return;
+  const {dep,soir,mv}=readPoint(),p=calcPoint(dep,soir,mv,cur.operateurs||[]),[t,c]=verdict(p);
+  const vd=$('#ptVerdict');vd.textContent=t;vd.style.setProperty('--t',c);
+  $('#ptRes').innerHTML=[['Total du matin',fmt(p.tDep),'#1739b8'],['Total ce soir',fmt(p.tSoir),'#0b6fa8'],['Apports / sorties','+'+fmt(p.app)+' / −'+fmt(p.sor),'#6b7280'],
+    ['Différence du jour',p.manque.length?'—':sg(p.res),p.manque.length?'#6b7280':p.res<0?'#e4002b':'#0b8a4a'],['Commissions saisies',p.com===null?'—':fmt(p.com),'#7b3fe4'],
+    ['Écart',p.ecart===null||p.manque.length?'—':sg(p.ecart),p.ecart===null||p.manque.length?'#6b7280':p.ecart<0?'#e4002b':'#0b8a4a']].map(([k,v,t])=>`<div style="--t:${t}"><small>${k}</small><strong>${v}</strong></div>`).join('');
+  const lire=(l,i)=>{if(l[2]===null)return'à relever';const d=l[2]-l[1];if(!d)return'—';
+    if(i===0)return d>0?'plus d\'espèces que le matin':'moins d\'espèces que le matin';
+    return d<0?`≈ ${fmt(-d)} F de dépôts nets`:`≈ ${fmt(d)} F de retraits nets ou de rechargement`};
+  $('#ptTab').innerHTML='<thead><tr><th></th><th class="num">Matin</th><th class="num">Ce soir</th><th class="num">Variation</th><th>Lecture</th></tr></thead><tbody>'+
+    p.L.map((l,i)=>{const low=i>0&&l[2]!==null&&(l[2]<0||(l[1]>0&&l[2]<l[1]*.2));
+      return `<tr><td>${i?`<span class="dot" style="--c:${opColor(l[0],i-1)}"></span>`:''}${esc(l[0])}${low?' <span class="badge">float bas</span>':''}</td><td class="num">${fmt(l[1])}</td><td class="num">${l[2]===null?'—':fmt(l[2])}</td><td class="num${l[2]!==null&&l[2]<l[1]?' neg':''}">${l[2]===null?'—':sg(l[2]-l[1])}</td><td class="mut">${lire(l,i)}</td></tr>`}).join('')+
+    `</tbody><tfoot><tr><td>Total</td><td class="num">${fmt(p.tDep)}</td><td class="num">${fmt(p.tSoir)}</td><td class="num">${p.manque.length?'—':sg(p.tSoir-p.tDep)}</td><td></td></tr></tfoot>`;
+  return p;
+}
+function pointText(ag,p,j){
+  return `*Point du soir ${ag.nom}* — ${longDate(date)}\n`+
+   `Statut : ${j.clos?'validé'+(j.clos_par?' par '+j.clos_par:''):'non validé'}\n\n`+
+   p.L.map(l=>`${l[0]} : matin ${fmt(l[1])} → soir ${l[2]===null?'?':fmt(l[2])}`).join('\n')+
+   `\n\nTotal : ${fmt(p.tDep)} → ${fmt(p.tSoir)} FCFA`+
+   (p.app?`\nApport du patron : ${fmt(p.app)}`:'')+(p.sor?`\nSorties : ${fmt(p.sor)}`:'')+
+   `\nDifférence du jour : ${sg(p.res)} FCFA`+(p.com!==null?`\nCommissions : ${fmt(p.com)} · Écart : ${sg(p.ecart)} FCFA`:'')+
+   `\n\n${verdict(p)[0]}`;
 }
 
 /* ================= AFFICHAGE ================= */
@@ -676,6 +890,7 @@ function render(){
   $('#add').disabled=bloq;$('#reprise').disabled=bloq;$('#compte').disabled=bloq;$('#clore').disabled=aboExpire();$('#rouvrir').disabled=aboExpire();
   ouvEl.querySelectorAll('input').forEach(i=>i.disabled=bloq);
   if(clos)say(isOwner()?'Journée clôturée : rouvrez-la dans le bilan pour corriger.':'Journée clôturée par '+(j.clos_par||'le point')+'. Seul le propriétaire peut la rouvrir.');
+  renderPoint();
 }
 function renderTypes(){
   $('#types').innerHTML='<legend>Type d\'opération</legend>'+Object.entries(TYPES).map(([k,t],i)=>`<label style="margin:0;color:inherit;font-size:inherit;--c:${t.k}"><input type="radio" name="type" value="${k}"${i?'':' checked'}><span>${t.l}</span></label>`).join('');
@@ -692,12 +907,23 @@ async function loadPatron(){
     const [a,b]=await Promise.all([sb.from('am_operations').select('agence_id,type,op,m,com,agent_nom').in('agence_id',ids).eq('jour',date).limit(10000),
       sb.from('am_jours').select('*').in('agence_id',ids).eq('jour',date)]);
     if(a.error)throw a.error;if(b.error)throw b.error;
-    patron={pts:mine.map(ag=>{const j=(b.data||[]).find(x=>x.agence_id===ag.id)||{};const l=(a.data||[]).filter(o=>o.agence_id===ag.id);return{ag,j,l,r:calc(l,j,ag.operateurs)}})};
+    patron={pts:mine.map(ag=>{const j=(b.data||[]).find(x=>x.agence_id===ag.id)||{};const l=(a.data||[]).filter(o=>o.agence_id===ag.id);
+      const pt=j.fin?.mode==='rapide'?calcPoint(j.ouv,j.fin,j.fin,ag.operateurs):null;return{ag,j,l,pt,r:calc(l,j,ag.operateurs)}})};
     say('',0,'#msgP');
   }catch(e){say('Chargement impossible : '+errTxt(e),1,'#msgP');return}
-  const T=patron.pts.reduce((s,p)=>({cash:s.cash+p.r.cash,com:s.com+p.r.com,n:s.n+p.r.n,clos:s.clos+(p.j.clos?1:0),ec:s.ec+(p.r.ecart??0)}),{cash:0,com:0,n:0,clos:0,ec:0});
-  $('#pTot').innerHTML=[['Espèces théoriques (tous points)',fmt(T.cash)+' FCFA'],['Commissions du jour',fmt(T.com)+' FCFA'],['Opérations',T.n],['Points clôturés',`${T.clos} / ${patron.pts.length}`],['Écart total',(T.ec>0?'+':T.ec<0?'−':'')+fmt(Math.abs(T.ec))]].map(([k,v])=>`<div><small>${k}</small><strong>${v}</strong></div>`).join('');
-  $('#pCards').innerHTML=patron.pts.map(p=>{const e=p.r.ecart;return `<div class="card"><h3>${esc(p.ag.nom)}</h3>
+  const T=patron.pts.reduce((s,p)=>({cash:s.cash+(p.pt?+p.pt.cash||0:p.r.cash),com:s.com+(p.pt?p.pt.com||0:p.r.com),n:s.n+p.r.n,clos:s.clos+(p.j.clos?1:0),ec:s.ec+(p.pt?p.pt.diff:(p.r.ecart??0))}),{cash:0,com:0,n:0,clos:0,ec:0});
+  $('#pTot').innerHTML=[['Espèces (tous points)',fmt(T.cash)+' FCFA'],['Commissions du jour',fmt(T.com)+' FCFA'],['Points du soir faits',`${T.clos} / ${patron.pts.length}`],['Différence / écart total',sg(T.ec)]].map(([k,v])=>`<div><small>${k}</small><strong>${v}</strong></div>`).join('');
+  $('#pCards').innerHTML=patron.pts.map(p=>{
+    if(p.pt){const [vt]=verdict(p.pt);return `<div class="card"><h3>${esc(p.ag.nom)}</h3>
+      <span><span class="st ${p.j.clos?'o':'c'}">${p.j.clos?'✓ Point validé':'Point rouvert'}</span>${p.j.clos_par?` <span class="mut">par ${esc(p.j.clos_par)}</span>`:''}</span>
+      <span class="mut">Espèces comptées</span><span class="c">${fmt(p.pt.cash)} <small style="font-size:14px">FCFA</small></span>
+      <span>Total espèces + soldes <b>${fmt(p.pt.tSoir)}</b></span>
+      <span><b class="${p.pt.diff<0?'neg':''}">${esc(vt)}</b></span>
+      <button class="pri sm open" data-id="${esc(p.ag.id)}" data-v="point">Voir le point</button></div>`}
+    if(!p.r.n)return `<div class="card"><h3>${esc(p.ag.nom)}</h3><span><span class="st o">En attente</span></span>
+      <span class="mut">Le point du soir n'est pas encore fait.</span>
+      <button class="pri sm open" data-id="${esc(p.ag.id)}" data-v="point">Faire le point</button></div>`;
+    const e=p.r.ecart;return `<div class="card"><h3>${esc(p.ag.nom)}</h3>
     <span><span class="st ${p.j.clos?'c':'o'}">${p.j.clos?'Clôturée':'Ouverte'}</span></span>
     <span class="mut">Espèces théoriques</span><span class="c">${fmt(p.r.cash)} <small style="font-size:14px">FCFA</small></span>
     <span>Commissions <b>${fmt(p.r.com)}</b> · ${p.r.n} opération${p.r.n>1?'s':''}</span>
@@ -717,6 +943,7 @@ async function loadAgents(){
      <button class="sm ${a.actif?'red':''} act" data-u="${esc(a.user_id)}" data-a="${a.actif?'0':'1'}">${a.actif?'Désactiver':'Réactiver'}</button></div></td></tr>`).join('');
 }
 async function callComptes(body){
+  if(DEMO)throw new Error('En démonstration, la création et la gestion des comptes sont désactivées.');
   const {data:{session}}=await sb.auth.getSession();
   const r=await fetch(SB_URL+'/functions/v1/am-comptes',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(session?.access_token||SB_KEY)},body:JSON.stringify(body)});
   const j=await r.json().catch(()=>({erreur:'Réponse illisible'}));
@@ -808,7 +1035,7 @@ async function checkAdmin(){
 function modeFourn(on){
   modeF=!!on&&admin;document.body.classList.toggle('fourn',modeF);renderHeader();
   if(modeF)show('admin');
-  else if(cur){if(vue==='admin')show('caisse')}
+  else if(cur){if(vue==='admin')show('point')}
   else say('Aucun point de démonstration : créez-en un depuis l\'inscription.',1,'#msgAdm');
 }
 async function loadAdmin(){
@@ -916,7 +1143,7 @@ function renderRegForm(){
 }
 
 /* ================= NAVIGATION ================= */
-const VUES={'caisse:saisie':'Saisie d\'une opération','caisse:caisse':'Caisse et float','caisse:journal':'Journal du jour','caisse:bilan':'Bilan et clôture',
+const VUES={point:'Point du soir','caisse:saisie':'Saisie d\'une opération','caisse:caisse':'Caisse et float','caisse:journal':'Journal du jour','caisse:bilan':'Bilan et clôture',
   patron:'Tableau du propriétaire',reglages:'Agents et réglages',abo:'Mon abonnement',
   'admin:dash':'Tableau de bord','admin:clients':'Clients','admin:paie':'Paiements','admin:relances':'Relances','admin:reglages':'Réglages de l\'appli','admin:docs':'Documents'};
 function marquer(k){$('#vueTxt').textContent=VUES[k]||'';document.querySelectorAll('#menu [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===k))}
@@ -934,14 +1161,14 @@ function aller(k){
 }
 function show(v){
   vue=v;marquer(v==='caisse'?'caisse:'+$('#tCaisse').dataset.s:v==='admin'?'admin:'+$('#tAdmin').dataset.a:v);
-  $('#tCaisse').hidden=v!=='caisse';$('#tPatron').hidden=v!=='patron';$('#tReglages').hidden=v!=='reglages';$('#tAdmin').hidden=v!=='admin';
+  $('#tPoint').hidden=v!=='point';$('#tCaisse').hidden=v!=='caisse';$('#tPatron').hidden=v!=='patron';$('#tReglages').hidden=v!=='reglages';$('#tAdmin').hidden=v!=='admin';
   if(v==='patron')loadPatron();if(v==='reglages'){loadAgents();loadAboPage()}if(v==='admin')loadAdmin();
 }
 function choose(id){
   const m=membres.find(x=>x.agence_id===id)||membres[0];
   cur=m?m.am_agences:null;role=m?m.role:'agent';LS.set('am-cur',cur?.id);
-  ops=[];jour={};abo=null;subscribe();load();loadAbo();
-  if(!isOwner()&&(vue==='patron'||vue==='reglages'))show('caisse');else if(vue==='reglages'){loadAgents();loadAboPage()}
+  ops=[];jour={};prev=null;ptKey='';abo=null;subscribe();load();loadAbo();
+  if(!isOwner()&&(vue==='patron'||vue==='reglages'))show('point');else if(vue==='reglages'){loadAgents();loadAboPage()}
 }
 const go=d=>{if(!d)return;date=d;say('');say('',0,'#msg2');load();if(vue==='patron')loadPatron()};
 
@@ -955,7 +1182,7 @@ async function startApp(user){
   // L'administrateur arrive dans son espace fournisseur (sauf s'il était en mode démo)
   if(admin){modeFourn(true);flush();return}
   if(!membres.length){$('#nomAg').textContent='Aucun point';say('Ce compte n\'est rattaché à aucun point actif. Contactez le propriétaire.',1);renderHeader();return}
-  modeFourn(false);show('caisse');flush();
+  modeFourn(false);show('point');flush();
 }
 function showLogin(){if(chan){sb.removeChannel(chan);chan=null}$('#menu').classList.remove('open');$('#menuFond').hidden=true;admin=false;modeF=false;document.body.classList.remove('fourn');abo=null;fiches=[];paies=[];ficheId=null;document.querySelectorAll('.adm,.admx').forEach(b=>b.hidden=true);$('#vApp').hidden=true;$('#vPw').hidden=true;$('#vLogin').hidden=false}
 
@@ -1013,15 +1240,46 @@ $('#xlsDay').onclick=()=>{const r=calc(viewOps(),viewJour()),j=viewJour(),wb=XLS
   XLSX.utils.book_append_sheet(wb,sheet(agRows(r),[18,12,16,16,14]),'Par agent');
   saveWb(wb,`bilan-${slug(cur.nom)}-${date}.xlsx`,'#msg2')};
 $('#waDay').onclick=()=>openWa(cur.whatsapp,bilanText(cur,calc(viewOps(),viewJour()),viewJour()),'#msg2');
-$('#pCards').addEventListener('click',e=>{const b=e.target.closest('.open');if(!b)return;choose(b.dataset.id);show('caisse')});
+$('#pCards').addEventListener('click',e=>{const b=e.target.closest('.open');if(!b)return;choose(b.dataset.id);show(b.dataset.v||'caisse')});
+/* ---------- Point du soir ---------- */
+$('#tPoint').addEventListener('input',e=>{if(!e.target.matches('input'))return;if(!viewJour().clos)LS.set(ptDraftKey(),readPoint());updPoint()});
+$('#tPoint').addEventListener('focusout',()=>setTimeout(renderPoint,0));
+$('#ptOk').onclick=()=>{const b=$('#ptOk');if(viewJour().clos)return;
+  if(aboExpire())return say('Abonnement expiré : la saisie est bloquée.'+(isOwner()?' Renouvelez dans « Mon abonnement ».':' Prévenez le propriétaire.'),1,'#msgPt');
+  const {dep,soir,mv}=readPoint(),p=calcPoint(dep,soir,mv,cur.operateurs||[]);
+  if(p.manque.length)return say('Il manque : '+p.manque.join(', ')+'. Relevez ces montants avant de valider.',1,'#msgPt');
+  if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmer : '+verdict(p)[0];return}
+  b.dataset.c='';b.textContent='Valider le point du soir';
+  queue({k:'jour',row:jourRow({ouv:dep,compte:soir.cash,fin:{cash:soir.cash,f:soir.f,mode:'rapide',apport:mv.apport,sortie:mv.sortie,com:mv.com},clos:true,clos_par:me.nom,clos_at:new Date().toISOString()})});
+  LS.set(ptDraftKey(),null);
+  say('Point du soir validé'+(navigator.onLine?'.':' (sera envoyé au retour de la connexion).')+' Envoyez-le au patron par WhatsApp.',0,'#msgPt')};
+$('#ptRe').onclick=()=>{queue({k:'jour',row:jourRow({clos:false})});say('Point rouvert : corrigez puis validez à nouveau.',0,'#msgPt')};
+$('#ptWa').onclick=()=>{const {dep,soir,mv}=readPoint();openWa(cur.whatsapp,pointText(cur,calcPoint(dep,soir,mv,cur.operateurs||[]),viewJour()),'#msgPt')};
+$('#ptXls').onclick=()=>{const {dep,soir,mv}=readPoint(),p=calcPoint(dep,soir,mv,cur.operateurs||[]),j=viewJour(),wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,sheet([['Point du soir'],['Point',cur.nom],['Date',date],['Statut',j.clos?'Validé':'Non validé'],['Validé par',j.clos_par||''],['Édité le',new Date().toLocaleString('fr-FR')],[],
+    ['','Matin','Soir','Variation'],...p.L.map(l=>[l[0],l[1],l[2]??'',l[2]===null?'':l[2]-l[1]]),['Total',p.tDep,p.tSoir,p.tSoir-p.tDep],[],
+    ['Apport du patron',p.app],['Sorties',p.sor],['Différence du jour',p.res],['Commissions saisies',p.com??''],['Écart',p.ecart??''],['Résultat',verdict(p)[0]]],[24,14,14,14]),'Point du soir');
+  saveWb(wb,`point-${slug(cur.nom)}-${date}.xlsx`,'#msgPt')};
 $('#xlsAll').onclick=()=>{if(!patron)return;const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,sheet([['Point','Statut','Opérations','Ouverture','Entrées','Sorties','Espèces théoriques','Espèces comptées','Écart','Commissions'],...patron.pts.map(p=>[p.ag.nom,p.j.clos?'Clôturée':'Ouverte',p.r.n,+p.r.ouv.cash||0,p.r.cin,p.r.cout,p.r.cash,p.r.compte??'',p.r.ecart??'',p.r.com])],[24,11,11,13,13,13,16,16,11,13]),'Tous les points');
+  XLSX.utils.book_append_sheet(wb,sheet([['Point','Mode','Statut','Opérations','Ouverture','Entrées','Sorties','Espèces théoriques','Espèces comptées','Écart','Commissions','Total matin (espèces + soldes)','Total soir (espèces + soldes)','Différence du jour'],
+    ...patron.pts.map(p=>p.pt?[p.ag.nom,'Point du soir',p.j.clos?'Validé':'Rouvert','','','','','',p.pt.cash,p.pt.ecart??'',p.pt.com??'',p.pt.tDep,p.pt.tSoir,p.pt.res]
+      :[p.ag.nom,p.r.n?'Détaillé':'—',p.j.clos?'Clôturée':'Ouverte',p.r.n,+p.r.ouv.cash||0,p.r.cin,p.r.cout,p.r.cash,p.r.compte??'',p.r.ecart??'',p.r.com,'','',''])],[24,14,11,11,13,13,13,16,16,11,13,18,18,16]),'Tous les points');
   saveWb(wb,`recap-points-${date}.xlsx`,'#msgP')};
-$('#waAll').onclick=()=>{if(!patron)return;const t=`*Récapitulatif du ${longDate(date)}*\n`+patron.pts.map(p=>`\n*${p.ag.nom}* (${p.j.clos?'clôturée':'ouverte'})\nEspèces : ${fmt(p.r.cash)} · Commissions : ${fmt(p.r.com)} · Écart : ${p.r.ecart==null?'—':fmt(p.r.ecart)}`).join('\n');openWa(cur?.whatsapp,t,'#msgP')};
+$('#waAll').onclick=()=>{if(!patron)return;const t=`*Récapitulatif du ${longDate(date)}*\n`+patron.pts.map(p=>p.pt?`\n*${p.ag.nom}* (point ${p.j.clos?'validé':'rouvert'})\nEspèces : ${fmt(p.pt.cash)} · Total : ${fmt(p.pt.tSoir)} · ${verdict(p.pt)[0]}`
+  :p.r.n?`\n*${p.ag.nom}* (${p.j.clos?'clôturée':'ouverte'})\nEspèces : ${fmt(p.r.cash)} · Commissions : ${fmt(p.r.com)} · Écart : ${p.r.ecart==null?'—':fmt(p.r.ecart)}`
+  :`\n*${p.ag.nom}* : point du soir pas encore fait`).join('\n');openWa(cur?.whatsapp,t,'#msgP')};
 $('#xlsRange').onclick=async()=>{const a=$('#from').value,b=$('#to').value;if(!a||!b||a>b)return say('Choisissez une période valide.',1,'#msgR');
   let list=[];try{for(let i=0;;i+=1000){const {data,error}=await sb.from('am_operations').select('*').eq('agence_id',cur.id).gte('jour',a).lte('jour',b).order('t').range(i,i+999);if(error)throw error;list=list.concat(data);if(data.length<1000)break}}catch(e){return say(errTxt(e),1,'#msgR')}
+  const jr=await sb.from('am_jours').select('jour,ouv,fin,clos,clos_par').eq('agence_id',cur.id).gte('jour',a).lte('jour',b).order('jour');
+  if(jr.error)return say(errTxt(jr.error),1,'#msgR');
+  const pts=(jr.data||[]).filter(x=>x.fin?.mode==='rapide');
   const days={};for(const o of list)(days[o.jour]=days[o.jour]||[]).push(o);
   const r=calc(list,{}),wb=XLSX.utils.book_new();
+  if(pts.length){const P=pts.map(x=>({x,p:calcPoint(x.ouv,x.fin,x.fin,cur.operateurs||[])}));
+    XLSX.utils.book_append_sheet(wb,sheet([['Date','Espèces comptées','Total matin','Total soir','Apports','Sorties','Différence du jour','Commissions','Écart','Résultat','Validé par'],
+      ...P.map(({x,p})=>[x.jour,p.cash,p.tDep,p.tSoir,p.app,p.sor,p.res,p.com??'',p.ecart??'',verdict(p)[0],x.clos_par||'']),
+      ['Total','','','',P.reduce((s,{p})=>s+p.app,0),P.reduce((s,{p})=>s+p.sor,0),P.reduce((s,{p})=>s+p.res,0),P.reduce((s,{p})=>s+(p.com||0),0),'','','']],[12,16,14,14,12,12,16,13,11,34,16]),'Points du soir')}
+  if(!list.length&&!pts.length)return say('Rien à exporter sur cette période.',1,'#msgR');
   XLSX.utils.book_append_sheet(wb,sheet([['Date','Opérations','Entrées','Sorties','Commissions'],...Object.keys(days).sort().map(d=>{const x=calc(days[d],{});return[d,x.n,x.cin,x.cout,x.com]})],[12,12,14,14,14]),'Synthèse par jour');
   XLSX.utils.book_append_sheet(wb,sheet(perRows(r).map(x=>x.slice(0,5)),[18,12,16,16,14]),'Par opérateur');
   XLSX.utils.book_append_sheet(wb,sheet(agRows(r),[18,12,16,16,14]),'Par agent');
@@ -1085,7 +1343,7 @@ $('#fNouv').addEventListener('submit',async e=>{e.preventDefault();
 
 /* ---------- Espace fournisseur ---------- */
 // Documents : liens à copier ; mode d'emploi pour les clients
-{const L=[['L\'appli','./'],['Guide des utilisateurs','Guide-utilisateurs.pdf'],['Fiche de présentation','Fiche-presentation.pdf']].map(([n,f])=>[n,new URL(f,location.href).href]);
+{const L=[['L\'appli','./'],['Démo sans compte (pour vos prospects)','./?demo'],['Guide des utilisateurs','Guide-utilisateurs.pdf'],['Fiche de présentation','Fiche-presentation.pdf']].map(([n,f])=>[n,new URL(f,location.href).href]);
  $('#dLiens').innerHTML=L.map(([n,u],i)=>`<div><b>${esc(n)}</b> <code>${esc(u)}</code> <button class="sm" data-copie="${i}">Copier</button></div>`).join('');
  $('#dLiens').onclick=async e=>{const b=e.target.closest('[data-copie]');if(!b)return;const u=L[+b.dataset.copie][1];
    try{await navigator.clipboard.writeText(u);say('Lien copié : collez-le dans WhatsApp.',0,'#msgDocs')}catch(_){prompt('Copiez le lien :',u)}};
@@ -1149,8 +1407,11 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 }
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT')showLogin()});
-let hasTok=false;try{hasTok=!!localStorage.getItem('am-pro-auth')}catch(e){}
+let hasTok=DEMO;try{hasTok=hasTok||!!localStorage.getItem('am-pro-auth')}catch(e){}
 if(!hasTok)showLogin();
+if(DEMO){$('#demoBand').hidden=false;
+  $('#demoReset').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('demo:')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+  $('#demoQuit').onclick=()=>{location.href=location.pathname}}
 setTimeout(()=>{if($('#vLogin').hidden&&$('#vApp').hidden&&$('#vPw').hidden)showLogin()},6000);
 sb.auth.getSession().then(({data})=>{if(data.session)startApp(data.session.user);else showLogin()}).catch(()=>showLogin());
 }

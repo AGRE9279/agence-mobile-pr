@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Agence mobile Pro : guide des utilisateurs</title>
+<!-- Source du fichier Guide-utilisateurs.pdf. Impression :
+     msedge --headless=new --no-pdf-header-footer --print-to-pdf=Guide-utilisateurs.pdf docs/guide-utilisateurs.html -->
+<style>
+@page{size:A4;margin:15mm 15mm 16mm}
+@page:first{margin:0}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI","Noto Sans",Arial,sans-serif;color:#1a1a1a;font-size:10.8pt;line-height:1.5;margin:0}
+.cover{height:297mm;background:#1739b8;color:#fff;padding:26mm 20mm 18mm;display:flex;flex-direction:column;page-break-after:always}
+.cover img{width:60mm;border-radius:6mm;background:#fff}
+.cover h1{font-size:36pt;margin:16mm 0 2mm;line-height:1.1}
+.cover .sous{font-size:15pt;color:#dfe6ff;margin:0}
+.cover .carte{margin-top:auto;background:#fff;color:#1a1a1a;border-radius:4mm;padding:5mm 6mm}
+.cover .carte b.t{color:#1739b8}
+.cover .carte .url{color:#1739b8;font-weight:800;font-size:13pt}
+.cover .pied{color:#dfe6ff;font-size:9.5pt;margin-top:12mm}
+h2{color:#1739b8;font-size:17pt;margin:0 0 4mm;padding-bottom:1.5mm;border-bottom:3px solid #1739b8;page-break-after:avoid}
+h3{color:#1739b8;font-size:12.5pt;margin:5mm 0 2mm;page-break-after:avoid}
+section{page-break-before:always}
+section.suite{page-break-before:auto;margin-top:9mm}
+ol,ul{padding-left:6mm;margin:1mm 0 3mm}li{margin:1mm 0}
+p{margin:1.5mm 0 2.5mm}
+.btn{display:inline-block;border:1.5px solid #1739b8;color:#1739b8;border-radius:4px;padding:0 2mm;font-weight:600;font-size:9.8pt;white-space:nowrap;line-height:1.6}
+.menu{display:inline-block;background:#1739b8;color:#fff;border-radius:4px;padding:0 2mm;font-weight:600;font-size:9.8pt;white-space:nowrap;line-height:1.6}
+.num{display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border-radius:50%;background:#1739b8;color:#fff;font-weight:700;font-size:9.5pt;margin-right:2mm;vertical-align:1px}
+.box{border-radius:2mm;padding:3mm 4mm;margin:3mm 0;page-break-inside:avoid}
+.box b.t{display:block}
+.vert{background:#e9f6ee;border-left:5px solid #0b8a4a}
+.jaune{background:#fff6dc;border-left:5px solid #c98a00}
+.rouge{background:#ffe9ec;border-left:5px solid #e4002b}
+.bleu{background:#e8edff;border-left:5px solid #1739b8}
+.formule{background:#e8edff;border-radius:2mm;padding:3mm;text-align:center;font-weight:700;margin:3mm 0;page-break-inside:avoid}
+table{border-collapse:collapse;width:100%;margin:2mm 0 4mm;font-size:10pt;page-break-inside:avoid}
+th,td{border-bottom:1px solid #d9def0;padding:2mm 2.5mm;text-align:left;vertical-align:top}
+th{background:#e8edff;color:#1739b8;border-bottom:2px solid #c5cff5}
+td.c,th.c{text-align:center}td.r,th.r{text-align:right;white-space:nowrap}
+.plus{color:#0b8a4a;font-weight:700}.moins{color:#e4002b;font-weight:700}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:3mm 0;page-break-inside:avoid}
+.deux>div{border:1px solid #d9def0;border-radius:2mm;padding:3mm 4mm}
+.deux h4{margin:0 0 1mm;color:#1739b8;font-size:11pt}
+.nouveau{display:inline-block;background:#ffc400;color:#111;font-size:8.5pt;font-weight:800;padding:0 2mm;border-radius:3px;vertical-align:3px;margin-left:2mm}
+.verdict{display:inline-block;color:#fff;font-weight:800;padding:.5mm 2.5mm;border-radius:3px;white-space:nowrap}
+.toc{font-size:10.5pt;columns:2;column-gap:8mm}.toc li{margin:1.2mm 0;break-inside:avoid}
+.fin{text-align:center;border:1px solid #d9def0;border-radius:2mm;padding:4mm;margin-top:8mm}
+</style></head><body>
+
+<div class="cover">
+  <img src="../logo.png" alt="">
+  <h1>Agence mobile Pro</h1>
+  <p class="sous">Guide des utilisateurs<br>pour le propriétaire et les agents</p>
+  <div class="carte">
+    <b class="t">L'appli qui tient la caisse de vos points Mobile Money.</b>
+    <p><b>Point du soir en 1 minute</b> : l'agent compte ses espèces et relève ses soldes, l'appli dit si la caisse est juste ou s'il manque de l'argent. Rien à noter dans la journée. Bilan par WhatsApp · export Excel · fonctionne même sans Internet · saisie détaillée des opérations en option.</p>
+    <p style="margin-bottom:0">Adresse de l'appli :<br><span class="url">https://agre9279.github.io/agence-mobile-pr/</span></p>
+  </div>
+  <p class="pied">Assistance WhatsApp : 05 95 95 58 03 · Montants en FCFA · Version de décembre 2026</p>
+</div>
+
+<section style="page-break-before:auto">
+<h2>Sommaire</h2>
+<ol class="toc">
+<li>L'appli en bref : qui fait quoi</li>
+<li>Ouvrir et installer l'appli sur le téléphone</li>
+<li>Premier démarrage du propriétaire</li>
+<li>Connexion d'un agent et menu ☰</li>
+<li><b>Le point du soir : la méthode simple</b> <span class="nouveau">NOUVEAU</span></li>
+<li>Saisie détaillée (facultatif) : ouverture de caisse</li>
+<li>Saisie détaillée : saisir une opération</li>
+<li>Saisie détaillée : le journal du jour</li>
+<li>Saisie détaillée : comptage et clôture</li>
+<li>Le tableau du propriétaire</li>
+<li>Travailler sans Internet</li>
+<li>Ce que chacun voit et qui a le droit de faire quoi</li>
+<li>L'abonnement</li>
+<li>Questions fréquentes et assistance</li>
+</ol>
+
+<h2 style="margin-top:8mm">1. L'appli en bref : qui fait quoi</h2>
+<p>Agence mobile Pro remplace le cahier de caisse. Vous avez <b>deux façons</b> de l'utiliser :</p>
+<div class="deux">
+  <div><h4>🌙 Le point du soir (conseillé)</h4>Rien à noter dans la journée. Le soir, l'agent compte ses <b>espèces</b> et relève le <b>solde de chaque téléphone</b>. L'appli compare avec le matin et affiche : caisse juste, manque ou excédent. <b>1 minute par jour.</b></div>
+  <div><h4>➕ La saisie détaillée (facultatif)</h4>Chaque dépôt, retrait, transfert… est noté au moment où il a lieu. L'appli calcule en direct les espèces et le float, et l'on sait quel agent a fait quelle opération.</div>
+</div>
+<div class="deux">
+  <div><h4>Le propriétaire</h4><ul style="margin:0">
+    <li>crée son compte, ses points de vente et ses agents ;</li>
+    <li>règle les opérateurs et son numéro WhatsApp ;</li>
+    <li>reçoit le point du soir sur WhatsApp et suit tous ses points ;</li>
+    <li>exporte en Excel, rouvre un point validé.</li></ul></div>
+  <div><h4>L'agent</h4><ul style="margin:0">
+    <li>se connecte avec l'identifiant et le code reçus du propriétaire ;</li>
+    <li>fait le point du soir et le valide ;</li>
+    <li>l'envoie au propriétaire par WhatsApp ;</li>
+    <li>s'il le souhaite, saisit aussi chaque opération.</li></ul></div>
+</div>
+<div class="box vert"><b class="t">En direct</b>Un point validé par un agent apparaît aussitôt sur le téléphone du propriétaire, où qu'il soit.</div>
+</section>
+
+<section>
+<h2>2. Ouvrir et installer l'appli sur le téléphone</h2>
+<p>L'appli s'ouvre dans le navigateur du téléphone (Chrome conseillé) à l'adresse :</p>
+<div class="formule">https://agre9279.github.io/agence-mobile-pr/</div>
+<h3>Mettre l'icône sur l'écran d'accueil (Android)</h3>
+<ol><li>Ouvrez l'adresse ci-dessus dans <b>Chrome</b>.</li><li>Touchez le menu <b>⋮</b> en haut à droite.</li>
+<li>Choisissez <b>Installer l'application</b> (ou <b>Ajouter à l'écran d'accueil</b>).</li>
+<li>L'icône <b>Agence Pro</b> apparaît avec les autres applis : l'appli s'ouvre désormais en plein écran, comme une appli normale.</li></ol>
+<h3>Sur iPhone</h3><p>Ouvrez l'adresse dans <b>Safari</b>, touchez le bouton <b>Partager</b>, puis <b>Sur l'écran d'accueil</b>.</p>
+<h3>Sur ordinateur</h3><p>Ouvrez la même adresse dans Chrome ou Edge. Une icône d'installation apparaît à droite de la barre d'adresse.</p>
+<div class="box vert"><b class="t">Mises à jour automatiques</b>Il n'y a rien à réinstaller : quand l'appli est améliorée, la nouvelle version se charge toute seule à l'ouverture suivante.</div>
+
+<section class="suite">
+<h2>3. Premier démarrage du propriétaire</h2>
+<div class="box jaune"><b class="t">Votre fournisseur a déjà créé votre compte ?</b>
+Vous avez reçu par WhatsApp votre e-mail et un <b>mot de passe provisoire</b>. Ne recréez pas de compte :<br>
+1. ouvrez l'appli, touchez <span class="btn">Se connecter</span>, tapez votre e-mail et le mot de passe provisoire ;<br>
+2. l'écran <b>« Choisissez votre mot de passe »</b> s'affiche : tapez un mot de passe d'<b>au moins 8 caractères</b> (lettres et chiffres), deux fois à l'identique. Cochez <b>« Afficher le mot de passe »</b> pour voir ce que vous tapez ;<br>
+3. touchez <span class="btn">Enregistrer mon mot de passe</span> : vous entrez dans l'appli. Le mot de passe provisoire ne marche plus, et vous êtes le seul à connaître le vôtre.<br>
+Passez ensuite directement à l'étape <span class="num">2</span> ci-dessous.</div>
+<p><span class="num">1</span><b>Créer le compte.</b> Sur l'écran d'accueil, touchez <span class="btn">Créer un compte propriétaire</span>, puis remplissez : votre nom, le nom de votre premier point (ex. : <i>Agence Cocody Centre</i>), votre e-mail et un mot de passe d'au moins 8 caractères. Touchez <span class="btn">Créer mon compte</span>.</p>
+<p><span class="num">2</span><b>Régler le point.</b> Ouvrez le menu ☰ → <span class="menu">Agents et réglages</span>, rubrique <i>Réglages du point</i> :</p>
+<ul><li><b>Nom du point</b> ;</li><li><b>Opérateurs</b>, un par ligne (ex. : Orange Money, MTN MoMo, Moov Money, Wave) : ce sont les soldes que l'agent relèvera chaque soir ;</li>
+<li><b>Numéro WhatsApp du propriétaire</b>, avec l'indicatif pays et sans le + (ex. : <i>2250700000000</i>).</li></ul>
+<p>Touchez <span class="btn">Enregistrer les réglages</span>.</p>
+<p><span class="num">3</span><b>Créer les agents.</b> Toujours dans <span class="menu">Agents et réglages</span>, rubrique <i>Ajouter un agent</i> :</p>
+<table><tr><th style="width:32%">Champ</th><th>À savoir</th></tr>
+<tr><td>Nom de l'agent</td><td>Son nom tel qu'il apparaîtra dans les points et les bilans.</td></tr>
+<tr><td>Identifiant de connexion</td><td>Lettres minuscules, chiffres, point ou tiret. Il doit être <b>unique</b> : ajoutez le nom du point, par exemple <b>awa.cocody</b>, <b>awa.yop</b>.</td></tr>
+<tr><td>Code d'accès</td><td>6 caractères minimum. C'est le « mot de passe » de l'agent.</td></tr></table>
+<p>Touchez <span class="btn">Créer l'agent</span>, puis <b>communiquez à l'agent</b> l'adresse de l'appli, son identifiant et son code.</p>
+<p><span class="num">4</span><b>Ouvrir d'autres points (facultatif).</b> En bas des réglages, rubrique <i>Nouveau point de vente</i> : saisissez le nom et touchez <span class="btn">Créer le point</span>. Vous passez d'un point à l'autre avec la liste déroulante en haut de l'écran.</p>
+<div class="box jaune"><b class="t">Gérer les agents ensuite</b>Dans la liste <i>Agents du point</i>, le propriétaire peut <b>changer le code</b> d'un agent (code oublié) ou le <b>désactiver</b> (agent parti) : un agent désactivé ne peut plus se connecter. Il peut être réactivé plus tard.</div>
+</section>
+</section>
+
+<section>
+<h2>4. Connexion d'un agent et menu ☰</h2>
+<ol><li>Ouvrir l'appli et rester sur <span class="btn">Se connecter</span>.</li>
+<li>Champ <i>Identifiant agent ou e-mail du propriétaire</i> : taper l'identifiant reçu (ex. <b>awa.cocody</b>).</li>
+<li>Champ <i>Code d'accès / mot de passe</i> : taper le code reçu.</li><li>Toucher <span class="btn">Se connecter</span>.</li></ol>
+<p>Le propriétaire se connecte au même endroit, avec son e-mail et son mot de passe. À la connexion, l'appli s'ouvre directement sur le <b>Point du soir</b>.</p>
+<h3>Se déplacer dans l'appli : le menu ☰</h3>
+<p>Le bouton <span class="menu">☰</span> en haut à gauche ouvre le menu. On touche une page pour y aller ; le menu se referme tout seul.</p>
+<table><tr><th>Dans le menu</th><th>À quoi ça sert</th><th class="c">Qui</th></tr>
+<tr><td>🌙 <b>Point du soir (rapide)</b></td><td>Espèces et soldes du soir : caisse juste, manque ou excédent</td><td class="c">Tous</td></tr>
+<tr><td>➕ Saisie d'une opération</td><td><i>Facultatif</i> : noter chaque dépôt, retrait, transfert…</td><td class="c">Tous</td></tr>
+<tr><td>💰 Caisse et float</td><td><i>Facultatif</i> : espèces et float en direct</td><td class="c">Tous</td></tr>
+<tr><td>📋 Journal du jour</td><td><i>Facultatif</i> : toutes les opérations saisies</td><td class="c">Tous</td></tr>
+<tr><td>📊 Bilan et clôture</td><td><i>Facultatif</i> : clôture de la saisie détaillée</td><td class="c">Tous</td></tr>
+<tr><td>🏪 Tableau du propriétaire</td><td>Tous les points sur un écran, exports</td><td class="c">Propriétaire</td></tr>
+<tr><td>👥 Agents et réglages</td><td>Agents, opérateurs, WhatsApp, nouveau point</td><td class="c">Propriétaire</td></tr>
+<tr><td>⭐ Mon abonnement</td><td>Date de fin, tarif, renouvellement</td><td class="c">Propriétaire</td></tr>
+<tr><td>📄 Mode d'emploi (PDF)</td><td>Ce guide</td><td class="c">Tous</td></tr>
+<tr><td>🚪 Déconnexion</td><td>Changer d'utilisateur</td><td class="c">Tous</td></tr></table>
+<div class="box vert"><b class="t">Changer de jour</b>Les flèches ‹ et › et le calendrier en haut permettent de consulter une autre journée. Le bouton <span class="btn">Aujourd'hui</span> ramène à la date du jour.</div>
+</section>
+
+<section>
+<h2>5. Le point du soir : la méthode simple <span class="nouveau">NOUVEAU</span></h2>
+<p>Pas le temps de noter chaque dépôt et chaque retrait ? <b>Ce n'est pas nécessaire.</b> Une fois par jour, le soir, l'agent fait le point en une minute.</p>
+
+<h3>Le principe, en une phrase</h3>
+<p>Quand un client <b>dépose</b> 10 000 F, vous recevez 10 000 F en espèces et votre solde baisse de 10 000 F. Quand il <b>retire</b>, c'est l'inverse. Dans les deux cas, <b>le total « espèces + soldes » ne change pas.</b></p>
+<div class="formule">Le soir, le total « espèces + soldes » doit être égal à celui du matin.</div>
+<p>Il ne peut changer qu'avec : un <b>apport</b> du patron, une <b>sortie</b> (versement au patron, dépense) ou les <b>commissions</b> (si l'opérateur les verse sur vos soldes). Tout le reste est un <b>manque</b> ou un <b>excédent</b>.</p>
+
+<h3>Les étapes</h3>
+<p>Menu ☰ → <span class="menu">🌙 Point du soir (rapide)</span> (c'est aussi l'écran qui s'ouvre à la connexion).</p>
+<p><span class="num">1</span><b>Soldes du matin.</b> L'appli les reprend <b>toute seule</b> du point validé la veille. Le tout premier jour seulement, saisissez les espèces et le solde de chaque opérateur au moment d'ouvrir.</p>
+<div class="box jaune"><b class="t">⚠️ Encadré orange « Attention : le dernier point validé date du… »</b>Il apparaît quand un ou plusieurs jours n'ont pas eu de point. L'argent a pu bouger entre-temps : <b>vérifiez et corrigez les soldes du matin</b> avant de continuer, sinon le résultat sera faux.</div>
+<p><span class="num">2</span><b>Ce soir.</b> Comptez les billets et tapez le total dans <i>Espèces comptées ce soir</i>. Puis, sur chaque téléphone, consultez le solde et tapez-le dans <i>Solde … ce soir</i>.</p>
+<p><span class="num">3</span><b>Mouvements du jour (facultatif).</b></p>
+<table><tr><th style="width:34%">Champ</th><th>Quand le remplir</th></tr>
+<tr><td>Apport reçu du patron</td><td>Le patron a apporté des espèces ou rechargé un float dans la journée.</td></tr>
+<tr><td>Sorties</td><td>Argent remis au patron, achat pour le point, dépense payée avec la caisse.</td></tr>
+<tr><td>Commissions du jour</td><td>Seulement si vous les connaissez. L'appli sépare alors les commissions de l'écart.</td></tr></table>
+<p><span class="num">4</span><b>Lire le résultat.</b> Il se met à jour à chaque chiffre tapé :</p>
+<table><tr><th>Résultat affiché</th><th>Signification</th><th>Que faire</th></tr>
+<tr><td><span class="verdict" style="background:#0b8a4a">✅ Caisse juste</span></td><td>Le total du soir correspond au matin.</td><td>Valider.</td></tr>
+<tr><td><span class="verdict" style="background:#0b8a4a">🟢 +2 500 FCFA</span></td><td>Le total a augmenté : commissions versées sur les soldes, ou excédent.</td><td>Valider. Si le chiffre semble gros, chercher un apport oublié.</td></tr>
+<tr><td><span class="verdict" style="background:#e4002b">🔴 Manque de 5 000 FCFA</span></td><td>Il manque de l'argent.</td><td>Recompter les billets, relire chaque solde, penser aux sorties oubliées.</td></tr>
+<tr><td><span class="verdict" style="background:#6b7280">À compléter : Wave</span></td><td>Un solde n'est pas rempli.</td><td>Relever le montant manquant.</td></tr></table>
+<p>Le tableau en dessous montre, pour chaque ligne, le matin, le soir et la variation, avec une <b>lecture</b> : par exemple « ≈ 80 000 F de dépôts nets » quand le solde Orange a baissé de 80 000 F. L'étiquette <b>float bas</b> signale un solde tombé sous 20 % de celui du matin : pensez à recharger.</p>
+<p><span class="num">5</span><b>Valider.</b> Touchez <span class="btn">Valider le point du soir</span>, puis le bouton de confirmation qui rappelle le résultat. La mention <b>« Point validé »</b> apparaît, et les soldes du soir deviendront automatiquement les soldes du matin du jour suivant.</p>
+<p><span class="num">6</span><b>Envoyer.</b> <span class="btn">Envoyer par WhatsApp</span> ouvre WhatsApp avec le point déjà rédigé, adressé au propriétaire. <span class="btn">Exporter en Excel</span> télécharge le point de la journée.</p>
+
+<h3>Un exemple</h3>
+<table><tr><th></th><th class="r">Matin</th><th class="r">Soir</th><th class="r">Variation</th></tr>
+<tr><td>Espèces</td><td class="r">300 000</td><td class="r">330 000</td><td class="r plus">+30 000</td></tr>
+<tr><td>Orange Money</td><td class="r">200 000</td><td class="r">120 000</td><td class="r moins">−80 000</td></tr>
+<tr><td>MTN MoMo</td><td class="r">150 000</td><td class="r">150 000</td><td class="r">0</td></tr>
+<tr><td>Wave</td><td class="r">100 000</td><td class="r">100 000</td><td class="r">0</td></tr>
+<tr><th>Total</th><th class="r">750 000</th><th class="r">700 000</th><th class="r">−50 000</th></tr></table>
+<p>Dans la journée, l'agent a remis <b>50 000 F</b> au patron : il le tape dans <i>Sorties</i>. Calcul : 700 000 − 750 000 + 50 000 = <b>0</b> → <span class="verdict" style="background:#0b8a4a">✅ Caisse juste</span>.<br>Sans la sortie notée, l'appli aurait affiché « Manque de 50 000 FCFA ».</p>
+<div class="box bleu"><b class="t">Rien n'est perdu en cours de route</b>Les chiffres tapés sont gardés sur le téléphone tant que le point n'est pas validé : on peut fermer l'appli et revenir plus tard.</div>
+<div class="box jaune"><b class="t">Corriger un point validé</b>Seul le <b>propriétaire</b> peut toucher <span class="btn">Rouvrir le point</span>, corriger, puis valider à nouveau.</div>
+</section>
+
+<section>
+<h2>6. Saisie détaillée (facultatif) : ouverture de caisse</h2>
+<p>Cette partie et les trois suivantes concernent ceux qui veulent <b>noter chaque opération</b>. Si vous faites seulement le point du soir, passez à la partie 10.</p>
+<p>Le matin, avant la première opération, ouvrez le menu ☰ → <span class="menu">Bilan et clôture</span> et notez ce qu'il y a au départ, rubrique <b>Ouverture de caisse</b> : les <b>espèces</b> présentes dans la caisse et le <b>float</b> (solde électronique) de chaque opérateur.</p>
+<div class="box vert"><b class="t">Gagner du temps</b>Le bouton <span class="btn">Reprendre la clôture de la veille</span> recopie automatiquement les montants de fin de la journée précédente.</div>
+
+<section class="suite">
+<h2>7. Saisie détaillée : saisir une opération</h2>
+<p>Ouvrez le menu ☰ → <span class="menu">Saisie d'une opération</span> :</p>
+<ol><li>Choisir le <b>type d'opération</b> (voir tableau ci-dessous).</li><li>Choisir l'<b>opérateur</b>.</li><li>Taper le <b>montant</b> en FCFA.</li>
+<li>Facultatif : la <b>commission</b>, le <b>téléphone du client</b>, une <b>note</b> (référence, motif…).</li><li>Toucher <span class="btn">Enregistrer l'opération</span>.</li></ol>
+<h3>Les 7 types d'opération et leur effet</h3>
+<table><tr><th>Type</th><th>Espèces en caisse</th><th>Float de l'opérateur</th><th>Exemple</th></tr>
+<tr><td>Dépôt</td><td class="plus">augmentent</td><td class="moins">diminue</td><td>Le client donne des espèces, vous lui envoyez de l'argent sur son compte.</td></tr>
+<tr><td>Retrait</td><td class="moins">diminuent</td><td class="plus">augmente</td><td>Le client vous envoie de l'argent, vous lui donnez des espèces.</td></tr>
+<tr><td>Transfert</td><td class="plus">augmentent</td><td class="moins">diminue</td><td>Envoi d'argent vers un autre numéro, payé en espèces.</td></tr>
+<tr><td>Paiement facture</td><td class="plus">augmentent</td><td class="moins">diminue</td><td>CIE, SODECI, abonnement TV…</td></tr>
+<tr><td>Crédit / forfait</td><td class="plus">augmentent</td><td class="moins">diminue</td><td>Vente d'unités ou de forfaits internet.</td></tr>
+<tr><td>Achat de float</td><td class="moins">diminuent</td><td class="plus">augmente</td><td>Vous rechargez votre float auprès d'un grossiste.</td></tr>
+<tr><td>Dépense / versement</td><td class="moins">diminuent</td><td>ne change pas</td><td>Achat pour le point, versement au propriétaire.</td></tr></table>
+<h3>Ce que l'appli calcule en direct</h3>
+<p>Le cadre de caisse affiche en permanence les <b>espèces en caisse (théoriques)</b>, le <b>float par opérateur</b> et le total des <b>commissions</b> du jour.</p>
+<div class="formule">Espèces théoriques = espèces à l'ouverture + entrées − sorties</div>
+<div class="box rouge"><b class="t">Alertes</b>L'appli prévient si les <b>espèces sont insuffisantes</b> pour un retrait, ou si le <b>float d'un opérateur est insuffisant</b> pour un dépôt. L'étiquette « float bas » s'affiche sous 20 % du niveau du matin.</div>
+</section>
+</section>
+
+<section>
+<h2>8. Saisie détaillée : le journal du jour</h2>
+<p>Le menu ☰ → <span class="menu">Journal du jour</span> liste toutes les opérations saisies dans la journée : heure, type, opérateur, montant, commission, client, agent et note.</p>
+<h3>Corriger une erreur</h3>
+<p>Une opération mal saisie se <b>supprime</b> avec le bouton de la ligne, puis se saisit à nouveau.</p>
+<ul><li>Un agent ne peut supprimer que <b>ses propres</b> opérations.</li><li>Le propriétaire peut supprimer n'importe quelle opération.</li>
+<li>Personne ne peut supprimer une opération d'une journée <b>clôturée</b>.</li></ul>
+
+<section class="suite">
+<h2>9. Saisie détaillée : comptage et clôture</h2>
+<p>Le menu ☰ → <span class="menu">Bilan et clôture</span> résume la journée : espèces théoriques, espèces comptées, <b>écart de caisse</b>, commissions, entrées et sorties, un tableau <b>par opérateur</b> et un tableau <b>par agent</b>.</p>
+<p><span class="num">1</span><b>Compter les billets</b> et taper le total dans <i>Espèces comptées en caisse</i>.</p>
+<p><span class="num">2</span><b>Lire l'écart</b> :</p>
+<div class="formule">Écart = espèces comptées − espèces théoriques</div>
+<table><tr><th>Écart</th><th>Signification</th><th>Que faire</th></tr>
+<tr><td><b>0</b></td><td>La caisse est juste.</td><td>Clôturer.</td></tr>
+<tr><td class="moins">Négatif (−)</td><td>Il manque de l'argent.</td><td>Recompter, vérifier les opérations oubliées ou mal saisies.</td></tr>
+<tr><td class="plus">Positif (+)</td><td>Il y a trop d'argent.</td><td>Chercher une opération non enregistrée.</td></tr></table>
+<p><span class="num">3</span><b>Clôturer</b> : <span class="btn">Clôturer la journée</span>, puis <span class="btn">Confirmer la clôture</span>. Plus aucune saisie n'est possible sur cette journée.</p>
+<p><span class="num">4</span><b>Envoyer le bilan</b> : <span class="btn">Envoyer le bilan par WhatsApp</span> ou <span class="btn">Exporter le bilan en Excel</span>.</p>
+<div class="box jaune"><b class="t">Rouvrir une journée</b>Seul le <b>propriétaire</b> peut toucher <span class="btn">Rouvrir la journée</span>, corriger, puis clôturer à nouveau.</div>
+</section>
+</section>
+
+<section>
+<h2>10. Le tableau du propriétaire</h2>
+<p>Le menu ☰ → <span class="menu">Tableau du propriétaire</span> (visible seulement par le propriétaire) montre <b>tous ses points sur un seul écran</b> pour la journée choisie.</p>
+<ul><li>En haut, les totaux : espèces de tous les points, commissions, nombre de points du soir faits, différence ou écart total.</li>
+<li>Une fiche par point :
+  <ul><li><b>Point validé</b> : espèces comptées, total espèces + soldes et résultat (caisse juste, manque…), avec le nom de l'agent qui l'a validé ;</li>
+  <li><b>En attente</b> : le point du soir n'est pas encore fait. Le bouton <span class="btn">Faire le point</span> y mène directement ;</li>
+  <li>pour un point qui utilise la saisie détaillée : espèces théoriques, commissions, nombre d'opérations et écart.</li></ul></li></ul>
+<p>Boutons disponibles :</p>
+<ul><li><span class="btn">Exporter tous les points en Excel</span> ;</li>
+<li><span class="btn">Envoyer le récapitulatif par WhatsApp</span> : un message avec le résultat de chaque point ;</li>
+<li><b>Export sur une période</b> : choisir les dates <i>Du</i> et <i>Au</i>, puis <span class="btn">Exporter la période</span>. Le fichier contient une feuille <b>« Points du soir »</b> (le résultat de chaque jour et les totaux de la période : idéal pour la fin du mois) et, si vous les avez saisies, les opérations détaillées.</li></ul>
+
+<section class="suite">
+<h2>11. Travailler sans Internet</h2>
+<p>La connexion est coupée ? <b>Continuez normalement.</b> Les points validés et les opérations sont gardés sur le téléphone et envoyés automatiquement dès que la connexion revient.</p>
+<table><tr><th style="width:38%">Indication en haut de l'écran</th><th>Signification</th></tr>
+<tr><td><b>Synchronisé</b></td><td>Tout est enregistré sur le serveur.</td></tr>
+<tr><td><b>Hors ligne</b></td><td>Pas d'Internet, rien en attente.</td></tr>
+<tr><td><b>Hors ligne · 3 en attente</b></td><td>3 enregistrements sont gardés sur le téléphone. Ils partiront au retour d'Internet.</td></tr>
+<tr><td><b>Envoi… 3 en attente</b></td><td>Internet est revenu, l'envoi est en cours.</td></tr></table>
+<div class="box rouge"><b class="t">Important</b>Tant que des enregistrements sont « en attente », <b>ne vous déconnectez pas</b> et ne videz pas les données du navigateur : attendez l'indication « Synchronisé ».</div>
+</section>
+</section>
+
+<section>
+<h2>12. Ce que chacun voit et qui a le droit de faire quoi</h2>
+<p>L'appli montre à chaque personne ce dont elle a besoin, et seulement pour <b>ses</b> points.</p>
+<table><tr><th>Action</th><th class="c">Agent</th><th class="c">Propriétaire</th></tr>
+<tr><td>Faire et valider le point du soir</td><td class="c">✓</td><td class="c">✓</td></tr>
+<tr><td>Rouvrir un point du soir validé</td><td class="c">✗</td><td class="c">✓</td></tr>
+<tr><td>Saisir des opérations (journée ouverte)</td><td class="c">✓</td><td class="c">✓</td></tr>
+<tr><td>Supprimer ses propres opérations (journée ouverte)</td><td class="c">✓</td><td class="c">✓</td></tr>
+<tr><td>Supprimer les opérations des autres</td><td class="c">✗</td><td class="c">✓</td></tr>
+<tr><td>Saisir l'ouverture, compter et clôturer</td><td class="c">✓</td><td class="c">✓</td></tr>
+<tr><td>Saisir sur une journée clôturée ou un point validé</td><td class="c">✗</td><td class="c">✗</td></tr>
+<tr><td>Rouvrir une journée clôturée</td><td class="c">✗</td><td class="c">✓</td></tr>
+<tr><td>Envoyer le point ou le bilan par WhatsApp, exporter la journée</td><td class="c">✓</td><td class="c">✓</td></tr>
+<tr><td>Tableau du propriétaire, export sur une période</td><td class="c">✗</td><td class="c">✓</td></tr>
+<tr><td>Créer, désactiver un agent, changer son code</td><td class="c">✗</td><td class="c">✓</td></tr>
+<tr><td>Réglages du point, nouveau point de vente</td><td class="c">✗</td><td class="c">✓</td></tr>
+<tr><td>Voir et renouveler l'abonnement</td><td class="c">✗</td><td class="c">✓</td></tr></table>
+<p style="font-size:9.5pt;color:#555">Ces règles sont contrôlées par le serveur : elles s'appliquent même si quelqu'un essaie de les contourner depuis son téléphone.</p>
+<div class="box vert"><b class="t">Vos chiffres restent à vous</b>Chaque propriétaire a son propre espace : aucun autre client ne voit ses points ou ses montants. Le fournisseur de l'appli ne voit pas non plus vos caisses ; il ne voit que les informations utiles à l'abonnement (nom, e-mail, nombre de points et d'agents, date de fin).</div>
+</section>
+
+<section>
+<h2>13. L'abonnement</h2>
+<h3>Essai gratuit</h3>
+<p>À la création du compte propriétaire, vous bénéficiez de <b>7 jours d'essai gratuit</b>, toutes fonctions incluses, pour tous vos points et tous vos agents.</p>
+<h3>Tarifs</h3>
+<table><tr><th>Nombre de points</th><th>Prix par point et par mois</th><th>Exemple</th></tr>
+<tr><td>1 ou 2 points</td><td><b>5 000 FCFA</b></td><td>2 points : 10 000 FCFA / mois</td></tr>
+<tr><td>3 points et plus</td><td><b>4 000 FCFA</b></td><td>3 points : 12 000 FCFA / mois</td></tr>
+<tr><td colspan="3">Paiement pour <b>1 an</b> : <b>2 mois offerts</b> (vous payez 10 mois). Agents illimités dans tous les cas.</td></tr></table>
+<h3>Suivre son abonnement</h3>
+<p>Le menu ☰ → <span class="menu">Mon abonnement</span> indique la formule, la date de fin, les jours restants, le tarif mensuel et l'historique de vos paiements. Un <b>bandeau jaune</b> apparaît <b>5 jours avant la fin</b> pour le propriétaire ; les agents sont prévenus la veille.</p>
+<h3>Renouveler en 3 étapes</h3>
+<p><span class="num">1</span><b>Payez par Wave au 07 77 35 15 17</b> le montant indiqué.</p>
+<p><span class="num">2</span>Dans <b>Mon abonnement</b>, touchez la durée payée (<span class="btn">1 mois</span>, <span class="btn">3 mois</span> ou <span class="btn">1 an</span>). WhatsApp s'ouvre avec un message déjà rempli : ajoutez la <b>référence de votre paiement Wave</b> et envoyez.</p>
+<p><span class="num">3</span>Votre abonnement est <b>prolongé dès réception du paiement</b>.</p>
+<div class="box vert"><b class="t">Renouveler en avance ne fait rien perdre</b>Les mois payés s'ajoutent à la date de fin actuelle.</div>
+<div class="box rouge"><b class="t">Bandeau rouge : la saisie est bloquée</b>L'abonnement est arrivé à échéance : plus aucun point du soir, opération, ouverture ou clôture ne peut être enregistré. <b>Vos données ne sont pas perdues</b> : tout reste consultable et exportable. Les enregistrements faits sans Internet avant l'échéance sont encore acceptés pendant 2 jours. Un agent qui voit le bandeau rouge doit <b>prévenir le propriétaire</b>.</div>
+<div class="box jaune"><b class="t">Compte suspendu</b>Si le bandeau rouge indique « compte suspendu », la saisie est bloquée par le fournisseur de l'appli (par exemple pour un paiement en attente). Contactez l'assistance sur WhatsApp au <b>05 95 95 58 03</b>.</div>
+</section>
+
+<section>
+<h2>14. Questions fréquentes et assistance</h2>
+<h3>Le point du soir affiche un très gros manque.</h3>
+<p>Vérifiez d'abord les <b>soldes du matin</b> : ils viennent du dernier point validé. Si des jours n'ont pas eu de point (encadré orange), corrigez-les. Pensez ensuite aux <b>sorties</b> (argent remis au patron) et aux <b>apports</b> oubliés, puis recomptez.</p>
+<h3>Le résultat affiche « + » tous les soirs.</h3>
+<p>C'est normal si votre opérateur verse les commissions directement sur vos soldes : le « + » correspond à vos commissions. Pour les séparer d'un éventuel excédent, tapez vos commissions du jour dans le champ prévu.</p>
+<h3>On a oublié de faire le point hier.</h3>
+<p>Faites le point d'aujourd'hui en vérifiant les soldes du matin (encadré orange). Pour garder un historique complet, vous pouvez aussi revenir sur la date d'hier avec la flèche ‹ et y faire le point.</p>
+<h3>L'agent s'est trompé et le point est déjà validé.</h3>
+<p>Le propriétaire touche <span class="btn">Rouvrir le point</span>, l'agent corrige, puis valide à nouveau.</p>
+<h3>Un agent a oublié son code.</h3>
+<p>Le propriétaire ouvre le menu ☰ → <span class="menu">Agents et réglages</span>, saisit un nouveau code sur la ligne de l'agent et le valide, puis le communique à l'agent.</p>
+<h3>Un agent a quitté le point.</h3>
+<p>Le propriétaire touche <span class="btn">Désactiver</span> sur sa ligne. L'agent ne peut plus se connecter ; l'historique est conservé.</p>
+<h3>Je veux ajouter un nouvel opérateur.</h3>
+<p>Le propriétaire l'ajoute sur une nouvelle ligne dans <i>Opérateurs</i> (réglages du point), puis touche <span class="btn">Enregistrer les réglages</span>. Le soir, un nouveau champ « Solde … » apparaît dans le point du soir.</p>
+<h3>Le bouton WhatsApp n'envoie pas au bon numéro.</h3>
+<p>Vérifiez le numéro dans les réglages du point : indicatif pays compris, sans le + ni espaces (ex. <i>2250700000000</i>).</p>
+<h3>L'identifiant d'agent est refusé.</h3>
+<p>Il est sans doute déjà pris par un autre point. Ajoutez le nom du point : <i>awa.cocody</i>, <i>awa.plateau</i>…</p>
+<h3>Mon nouveau mot de passe ne s'enregistre pas.</h3>
+<p>Lisez le message rouge sous le bouton. Le mot de passe doit faire au moins 8 caractères, être tapé deux fois à l'identique et être différent du mot de passe provisoire.</p>
+<h3>L'appli affiche encore l'ancienne version.</h3>
+<p>Fermez complètement l'appli (balayez-la hors des applis récentes) puis rouvrez-la : la nouvelle version se charge toute seule.</p>
+<h3>J'ai payé mais l'abonnement n'est pas encore prolongé.</h3>
+<p>Vérifiez que vous avez bien envoyé le message WhatsApp avec la référence du paiement. Fermez puis rouvrez l'appli pour actualiser la date.</p>
+<div class="fin"><b>Assistance Agence mobile Pro</b><br>WhatsApp : <b>05 95 95 58 03</b> · Paiement Wave : <b>07 77 35 15 17</b><br>https://agre9279.github.io/agence-mobile-pr/</div>
+</section>
+
+</body></html>

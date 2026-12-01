@@ -54,6 +54,13 @@ Appli de gestion pour points Mobile Money (Côte d'Ivoire / Afrique francophone)
 ## Limite du connecteur Supabase dans cet éditeur
 Les commandes destructives (DELETE, DROP) passées par execute_sql ou apply_migration sont refusées automatiquement (la confirmation n'est pas prise en charge). Préférer `create or replace` et de nouvelles fonctions. Pour supprimer des données, l'utilisateur doit passer par l'éditeur SQL de Supabase.
 
+## Point du soir (mode rapide, écran d'accueil)
+- Demande des clients : pas le temps de saisir chaque dépôt/retrait. Vue `point` (`#tPoint`), ouverte par défaut à la connexion ; la saisie détaillée (`caisse:*`) reste dans le menu comme « facultatif ».
+- Aucune migration : tout est dans `am_jours`. `ouv` = soldes du matin {cash, f}, `compte` = espèces comptées, `fin` = {cash, f, mode:'rapide', apport, sortie, com}, `clos` = true à la validation.
+- Soldes du matin : `ouv` de la journée s'il est rempli, sinon `fin` du dernier jour antérieur qui a un `fin` (variable `prev`, chargée dans `load`).
+- Calcul (`calcPoint`) : différence = total soir − total matin − apports + sorties ; écart = différence − commissions si saisies. `verdict()` donne le texte (caisse juste / manque / excédent).
+- Brouillon local `am-pt:<agence>:<date>` tant que le point n'est pas validé. Tableau du propriétaire, récapitulatif WhatsApp, Excel tous points et export période (feuille « Points du soir ») gèrent ce mode.
+
 ## Fonctionnement hors ligne
 File d'attente `am-outbox` dans localStorage (UUID générés côté client), envoyée à l'événement `online` et toutes les 20 s.
 
@@ -61,5 +68,5 @@ File d'attente `am-outbox` dans localStorage (UUID générés côté client), en
 - `logo.png` (logo complet avec slogan, pour les documents) ; `icon-192.png` et `icon-512.png` : symbole seul, icône de l'appli et en-tête des écrans de connexion.
 - `Guide-fournisseur.pdf` : manuel interne de l'administrateur (espace fournisseur). Source : `docs/guide-fournisseur.html`, à imprimer avec Edge : `msedge --headless=new --no-pdf-header-footer --print-to-pdf=Guide-fournisseur.pdf docs/guide-fournisseur.html`. Le mettre à jour quand l'espace fournisseur change.
 - Documents téléchargeables : page « Documents à télécharger » de l'espace fournisseur (`admin:docs`, section `.a-docs`, liens à copier dans `#dLiens`) ; le guide des clients aussi depuis l'écran de connexion et le menu ☰ des clients (`#mGuide`).
-- `Guide-utilisateurs.pdf` (mode d'emploi pour les clients : propriétaires et agents), `Fiche-presentation.pdf` (fiche commerciale), `LISEZ-MOI.txt`.
+- `Guide-utilisateurs.pdf` (mode d'emploi pour les clients : propriétaires et agents ; source : `docs/guide-utilisateurs.html`, à imprimer avec Edge comme le guide du fournisseur, à mettre à jour quand l'interface des clients change), `Fiche-presentation.pdf` (fiche commerciale), `LISEZ-MOI.txt`.
 - Offre gratuite Supabase : 2 projets actifs max, pause après 7 jours d'inactivité.
